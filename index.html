@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Contemporary Communes — Session 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,9..144&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECE4D2;
+    --paper-2:#E4DAC2;
+    --paper-3:#DACEB0;
+    --ink:#211E1A;
+    --ink-soft:#5E574A;
+    --red:#BC3826;
+    --teal:#2C4A45;
+    --gold:#A9802F;
+    --line:rgba(33,30,26,.26);
+    --line-soft:rgba(33,30,26,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--ink);
+    color:var(--ink);
+    font-family:'Spline Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{
+    display:none;
+    position:absolute;inset:0;
+    padding:46px 78px 64px;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(255,255,255,.35), transparent 38%),
+      radial-gradient(circle at 86% 88%, rgba(33,30,26,.05), transparent 42%);
+    overflow:hidden;
+  }
+  .slide.active{display:flex;flex-direction:column;animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .slide::before{
+    content:"";position:absolute;inset:20px;
+    border:1px solid var(--line);pointer-events:none;
+  }
+  .slide::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/></svg>");
+  }
+
+  .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px;margin-bottom:14px;flex:none;
+  }
+  .kicker .seg{color:var(--red)}
+  .folio{
+    position:absolute;left:78px;right:78px;bottom:30px;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+    display:flex;justify-content:space-between;
+    border-top:1px solid var(--line);padding-top:7px;
+  }
+
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:74px;line-height:.97;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:38px;line-height:1.02;letter-spacing:-.018em;font-variation-settings:"opsz" 90;margin-bottom:4px}
+  h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;line-height:1.1;font-variation-settings:"opsz" 40}
+  .lede{font-size:16.5px;line-height:1.48;color:var(--ink-soft);max-width:68ch}
+  p{font-size:14.5px;line-height:1.5}
+  .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:11px}
+  strong{font-weight:600;color:var(--ink)}
+  em{font-style:italic}
+  a{color:var(--red);text-decoration:none;border-bottom:1px dotted rgba(188,56,38,.45)}
+  a:hover{border-bottom-color:var(--red)}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+    margin-bottom:14px;
+  }
+
+  .note{
+    margin-top:auto;flex:none;
+    border-left:3px solid var(--red);
+    background:var(--paper-2);
+    padding:9px 14px;font-size:12px;line-height:1.45;
+    color:var(--ink-soft);font-style:italic;
+  }
+  .note b{font-style:normal;color:var(--ink);font-weight:600}
+
+  /* title */
+  .title-slide{justify-content:center;align-items:flex-start}
+  .title-slide .body{flex:none;gap:0}
+  .title-rule{width:96px;height:5px;background:var(--red);margin:18px 0 26px}
+  .title-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
+    letter-spacing:.06em;color:var(--ink-soft);line-height:1.9;margin-top:8px;
+  }
+  .title-meta b{color:var(--ink)}
+  .qr-block{
+    position:absolute;right:78px;bottom:74px;text-align:right;
+    display:flex;flex-direction:column;align-items:flex-end;gap:9px;
+  }
+  .qr-block img{
+    width:124px;height:124px;border:7px solid #fff;
+    box-shadow:0 6px 22px rgba(33,30,26,.22);
+  }
+  .qr-cap{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.1em;color:var(--ink-soft);max-width:150px;text-align:right;
+  }
+
+  /* compact lens corner */
+  .lens-corner{
+    position:absolute;top:46px;right:46px;
+    background:var(--paper);border:1px solid var(--ink);
+    padding:8px 10px 7px;z-index:6;
+    box-shadow:0 4px 14px rgba(33,30,26,.08);
+    min-width:176px;
+  }
+  .lens-corner .lc-head{
+    font-family:'IBM Plex Mono',monospace;font-size:9px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+    border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:5px;
+    text-align:center;
+  }
+  .lens-corner .lc-row{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:8px;padding:2px 0;
+  }
+  .lens-corner .lc-row + .lc-row{border-top:1px dashed var(--line-soft)}
+  .lens-corner .lc-label{
+    font-family:'IBM Plex Mono',monospace;font-size:9px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+    width:62px;
+  }
+  .lens-corner .lc-dots{display:inline-flex;gap:2px}
+  .lens-corner .lc-dots .d{
+    width:6px;height:6px;border:1px solid var(--ink);
+    border-radius:50%;display:inline-block;
+  }
+  .lens-corner .lc-dots .d.on{background:var(--red);border-color:var(--red)}
+  .lens-corner .lc-val{
+    font-family:'Fraunces',serif;font-weight:600;font-size:13px;
+    color:var(--ink);line-height:1;min-width:11px;text-align:right;
+  }
+  .lens-corner .lc-foot{
+    font-family:'IBM Plex Mono',monospace;font-size:8.5px;
+    letter-spacing:.08em;color:var(--ink-soft);text-align:center;
+    border-top:1px solid var(--line);padding-top:4px;margin-top:4px;
+  }
+
+  /* photo plate */
+  .photo-plate{
+    position:relative;overflow:hidden;
+    border:1px solid var(--ink);background:var(--paper-3);
+    display:flex;align-items:flex-end;justify-content:flex-start;
+    aspect-ratio:16/10;min-height:0;
+  }
+  .photo-plate img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;filter:saturate(.78) contrast(1.02);
+  }
+  .photo-plate .photo-tag{
+    position:absolute;top:7px;left:8px;z-index:2;
+    font-family:'IBM Plex Mono',monospace;font-size:9px;
+    letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(33,30,26,.78);color:var(--paper);
+    padding:3px 6px;
+  }
+  .photo-plate .photo-cap{
+    position:relative;z-index:2;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.05em;color:var(--paper);
+    background:rgba(33,30,26,.78);padding:4px 8px;
+    margin:0 8px 8px;
+  }
+  .photo-plate.tall{aspect-ratio:auto;min-height:160px}
+  .photo-plate.wide{aspect-ratio:auto;min-height:130px}
+
+  /* flowchart */
+  .flowchart{
+    display:flex;align-items:stretch;gap:22px;flex:none;margin:4px 0 2px;
+  }
+  .fc-node{
+    flex:1;border:1px solid var(--ink);background:var(--paper-2);
+    padding:10px 12px 11px;display:flex;flex-direction:column;gap:4px;
+    position:relative;
+  }
+  .fc-node + .fc-node::before{
+    content:"\2192";position:absolute;left:-18px;top:50%;transform:translateY(-50%);
+    font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--red);
+    background:var(--paper);padding:0 3px;line-height:1;
+  }
+  .fc-node .fc-step{
+    font-family:'IBM Plex Mono',monospace;font-size:9px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+  }
+  .fc-node h3{font-size:14px;line-height:1.15}
+  .fc-node p{font-size:11px;line-height:1.42;color:var(--ink-soft)}
+
+  /* dots (general) */
+  .dots{display:inline-flex;gap:4px;vertical-align:middle}
+  .dots .d{
+    width:11px;height:11px;border-radius:50%;
+    border:1.5px solid var(--ink);display:inline-block;
+  }
+  .dots .d.on{background:var(--ink)}
+  .dots.red .d{border-color:var(--red)}
+  .dots.red .d.on{background:var(--red)}
+
+  /* columns / cards */
+  .cols{display:grid;gap:12px;flex:1;min-height:0}
+  .c2{grid-template-columns:1fr 1fr}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c4{grid-template-columns:repeat(4,1fr)}
+  .c-photo{grid-template-columns:1.1fr .9fr}
+  .c-photo-2{grid-template-columns:.95fr 1.05fr}
+  .c-side{grid-template-columns:1.4fr .9fr}
+  .card{
+    border:1px solid var(--line);background:var(--paper-2);
+    padding:11px 13px;display:flex;flex-direction:column;gap:5px;
+  }
+  .card.tight{padding:9px 11px;gap:4px}
+  .card.dark{background:var(--teal);color:#EDE5D3;border-color:var(--teal)}
+  .card.dark h3,.card.dark strong{color:#fff}
+  .card.dark .tag{color:#D9C77E}
+  .card.red{background:var(--red);color:#F4E7D6;border-color:var(--red)}
+  .card.red h3,.card.red strong{color:#fff}
+  .card.gold{background:#F0E2B8;border-color:var(--gold)}
+  .card.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .card.ink h3,.card.ink strong{color:#fff}
+  .card.ink .tag{color:#D9C77E}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.15em;text-transform:uppercase;color:var(--red);
+  }
+  ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+  ul li{font-size:12.5px;line-height:1.42;padding-left:14px;position:relative}
+  ul li::before{
+    content:"";position:absolute;left:0;top:6px;
+    width:6px;height:6px;background:var(--red);
+  }
+  ul.teal li::before{background:var(--teal)}
+  ul.tight li{font-size:12px;line-height:1.4}
+  ul.dense li{font-size:11.5px;line-height:1.38;padding-left:12px}
+  ul.dense li::before{width:5px;height:5px;top:6px}
+
+  .stat-row{display:flex;gap:22px;flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column;gap:2px}
+  .stat .n{
+    font-family:'Fraunces',serif;font-weight:600;font-size:32px;line-height:1;
+    color:var(--red);font-variation-settings:"opsz" 60;
+  }
+  .stat .l{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  /* divider */
+  .divider{justify-content:center;align-items:flex-start}
+  .divider .body{flex:none}
+  .divider .big-num{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;
+    letter-spacing:.3em;color:var(--red);margin-bottom:14px;
+  }
+  .divider h1{font-size:78px;max-width:18ch}
+
+  /* sources line */
+  .srcs{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;line-height:1.55;
+    letter-spacing:.02em;color:var(--ink-soft);flex:none;
+    border-top:1px solid var(--line);padding-top:6px;margin-top:2px;
+  }
+  .srcs b{color:var(--red);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .srcs a{color:var(--ink-soft);border-bottom:1px dotted var(--line)}
+  .srcs a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+  /* source row with QR codes */
+  .src-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:none;
+  }
+  .src-card{
+    border:1px solid var(--ink);background:var(--paper-2);
+    padding:9px 11px;display:flex;gap:10px;align-items:flex-start;
+  }
+  .src-card .src-qr{
+    flex:none;width:64px;height:64px;background:#fff;
+    border:1px solid var(--line);padding:3px;
+  }
+  .src-card .src-qr img{width:100%;height:100%;display:block}
+  .src-card .src-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .src-card .src-label{
+    font-family:'IBM Plex Mono',monospace;font-size:9px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+  }
+  .src-card h3{font-size:13px;line-height:1.2}
+  .src-card p{font-size:11px;line-height:1.4;color:var(--ink-soft)}
+  .src-card .src-url{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    color:var(--red);word-break:break-all;
+  }
+
+  /* quote block */
+  .quote{
+    border-left:3px solid var(--red);background:var(--paper-2);
+    padding:8px 12px;font-style:italic;font-size:12.5px;line-height:1.5;
+    color:var(--ink);
+  }
+  .quote cite{
+    display:block;margin-top:4px;font-style:normal;
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    letter-spacing:.1em;color:var(--ink-soft);
+  }
+
+  /* mini-case rows */
+  .mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:none}
+  .mini-grid.c3{grid-template-columns:repeat(3,1fr)}
+  .mini-grid .mc{
+    border:1px solid var(--line);background:var(--paper-2);
+    padding:10px 11px;display:flex;flex-direction:column;gap:4px;
+  }
+  .mini-grid .mc h3{font-size:14px;line-height:1.1}
+  .mini-grid .mc .yr{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    letter-spacing:.1em;color:var(--red);
+  }
+  .mini-grid .mc ul li{font-size:11px;line-height:1.35;padding-left:11px}
+  .mini-grid .mc ul li::before{width:5px;height:5px;top:5px}
+  .mini-grid .mc .mc-link{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    color:var(--red);margin-top:auto;padding-top:3px;border-top:1px dashed var(--line-soft);
+  }
+
+  /* case row with thumbnail */
+  .case-row{
+    display:grid;grid-template-columns:120px 1fr;gap:11px;
+    border:1px solid var(--line);background:var(--paper-2);
+    padding:0;align-items:stretch;
+  }
+  .case-row .cr-photo{
+    position:relative;overflow:hidden;background:var(--paper-3);
+  }
+  .case-row .cr-photo img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:saturate(.78) contrast(1.02);
+  }
+  .case-row .cr-body{padding:9px 12px 10px;display:flex;flex-direction:column;gap:3px}
+  .case-row .cr-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  }
+  .case-row .cr-head h3{font-size:14.5px;line-height:1.1}
+  .case-row .cr-yr{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    letter-spacing:.1em;color:var(--red);
+  }
+  .case-row .cr-body ul li{font-size:11px;line-height:1.4;padding-left:11px}
+  .case-row .cr-body ul li::before{width:5px;height:5px;top:5px}
+  .case-row .cr-link{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    color:var(--red);margin-top:auto;padding-top:3px;
+  }
+
+  /* toolkit list */
+  .kit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kit-item{
+    border:1px solid var(--line);background:var(--paper-2);
+    padding:10px 13px;display:flex;gap:11px;align-items:flex-start;
+  }
+  .kit-item .kn{
+    font-family:'Fraunces',serif;font-weight:600;font-size:30px;
+    color:var(--red);line-height:.9;flex:none;width:30px;
+    font-variation-settings:"opsz" 40;
+  }
+  .kit-item h3{font-size:14.5px;margin-bottom:3px}
+  .kit-item p{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+
+  /* spectrum */
+  .spectrum{margin:4px 0 2px}
+  .spec-bar{
+    height:8px;background:linear-gradient(90deg,var(--gold),var(--red),var(--teal));
+    position:relative;border:1px solid var(--ink);
+  }
+  .spec-ends{
+    display:flex;justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .pin{
+    position:absolute;top:-6px;width:2px;height:20px;background:var(--ink);
+  }
+  .pin span{
+    position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace;font-size:10px;white-space:nowrap;
+    background:var(--paper);padding:0 3px;
+  }
+
+  /* principles list */
+  .principles{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  }
+  .principles .pr{
+    border:1px solid var(--line);background:var(--paper-2);
+    padding:8px 10px;display:flex;flex-direction:column;gap:2px;
+  }
+  .principles .pr .pn{
+    font-family:'Fraunces',serif;font-weight:600;font-size:18px;
+    color:var(--red);line-height:1;
+  }
+  .principles .pr h3{font-size:12.5px;line-height:1.15}
+  .principles .pr p{font-size:10.5px;color:var(--ink-soft);line-height:1.35}
+
+  /* nav */
+  #progress{position:fixed;top:0;left:0;height:4px;background:var(--red);z-index:50;transition:width .35s}
+  .navbtn{
+    position:fixed;bottom:18px;z-index:50;
+    width:38px;height:38px;border:1px solid var(--paper);
+    background:rgba(33,30,26,.85);color:var(--paper);
+    font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .navbtn:hover{background:var(--red)}
+  #prev{right:108px}#next{right:64px}
+  #count{
+    position:fixed;bottom:18px;right:160px;z-index:50;height:38px;
+    display:flex;align-items:center;color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;
+    background:rgba(33,30,26,.85);padding:0 14px;border:1px solid var(--paper);
+  }
+  .clickzone{position:fixed;top:0;bottom:60px;width:14%;z-index:40;cursor:pointer}
+  #zone-prev{left:0}#zone-next{right:0}
+
+  /* notes */
+  #noteToggle{
+    position:fixed;bottom:18px;left:24px;z-index:60;
+    height:38px;padding:0 15px;
+    border:1px solid var(--paper);background:rgba(33,30,26,.85);
+    color:var(--paper);cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    letter-spacing:.12em;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+  }
+  #noteToggle:hover{background:var(--red)}
+  #noteToggle .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--gold);
+    display:none;flex:none;
+  }
+  #noteToggle.has .dot{display:inline-block}
+  #notePanel{
+    position:fixed;bottom:66px;left:24px;z-index:61;
+    width:372px;background:var(--paper);
+    border:1px solid var(--ink);
+    box-shadow:0 16px 44px rgba(33,30,26,.42);
+    display:none;flex-direction:column;
+  }
+  #notePanel.open{display:flex}
+  .np-head{
+    background:var(--ink);color:var(--paper);
+    padding:9px 14px;display:flex;justify-content:space-between;align-items:center;
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+    letter-spacing:.13em;text-transform:uppercase;
+  }
+  .np-x{cursor:pointer;font-size:14px;line-height:1;color:var(--paper)}
+  .np-x:hover{color:var(--gold)}
+  .np-title{
+    padding:9px 14px 0;font-family:'Fraunces',serif;
+    font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.18;
+  }
+  #noteArea{
+    margin:8px 14px;border:1px solid var(--line);background:var(--paper-2);
+    font-family:'Spline Sans',sans-serif;font-size:13px;line-height:1.5;
+    color:var(--ink);padding:9px 10px;resize:vertical;
+    min-height:120px;max-height:240px;outline:none;width:calc(100% - 28px);
+  }
+  #noteArea:focus{border-color:var(--red);background:#fff}
+  .np-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:0 14px 12px;gap:10px;
+  }
+  .np-count{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.05em;color:var(--ink-soft);
+  }
+  .copybtn{
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+    letter-spacing:.1em;text-transform:uppercase;
+    padding:8px 14px;cursor:pointer;
+  }
+  .copybtn:hover{background:var(--red);border-color:var(--red)}
+  .copybtn.done{background:var(--teal);border-color:var(--teal)}
+  .copy-final{
+    margin-top:24px;align-self:flex-start;
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;
+    padding:13px 22px;cursor:pointer;
+  }
+  .copy-final:hover{background:var(--red);border-color:var(--red)}
+  .copy-final.done{background:var(--teal);border-color:var(--teal)}
+  .copy-hint{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.04em;color:var(--ink-soft);margin-top:9px;
+  }
+
+  /* interactive homework */
+  .hw-grid{
+    display:grid;grid-template-columns:1.3fr .9fr;gap:14px;flex:1;min-height:0;
+  }
+  .hw-controls{
+    display:flex;flex-direction:column;gap:5px;
+    border:1px solid var(--line);background:var(--paper-2);padding:9px 12px;
+    overflow-y:auto;
+  }
+  .hw-row{
+    display:grid;grid-template-columns:1fr 130px 22px;gap:9px;align-items:center;
+    padding:3px 0;border-bottom:1px dashed var(--line-soft);
+  }
+  .hw-row:last-child{border-bottom:none}
+  .hw-label{font-size:11.5px;color:var(--ink);letter-spacing:.02em}
+  .hw-slider{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:6px;background:var(--paper-3);
+    outline:none;border:1px solid var(--ink);border-radius:0;
+  }
+  .hw-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:18px;height:18px;background:var(--red);
+    border:1.5px solid var(--ink);border-radius:50%;cursor:pointer;
+  }
+  .hw-slider::-moz-range-thumb{
+    width:18px;height:18px;background:var(--red);
+    border:1.5px solid var(--ink);border-radius:50%;cursor:pointer;
+  }
+  .hw-val{
+    font-family:'Fraunces',serif;font-weight:600;font-size:15px;
+    color:var(--red);text-align:center;line-height:1;
+  }
+  .hw-right{display:flex;flex-direction:column;gap:10px}
+  .hw-readout{
+    border:1px solid var(--ink);background:var(--paper-2);
+    padding:12px 14px;display:flex;flex-direction:column;gap:7px;
+  }
+  .hw-score-block{display:flex;justify-content:space-between;align-items:baseline}
+  .hw-score-label{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .hw-score-val{
+    font-family:'Fraunces',serif;font-weight:600;font-size:38px;
+    color:var(--red);line-height:1;
+  }
+  .hw-score-val small{font-size:14px;color:var(--ink-soft)}
+  .hw-bar{
+    height:10px;background:var(--paper-3);border:1px solid var(--ink);overflow:hidden;
+  }
+  .hw-fill{
+    height:100%;background:linear-gradient(90deg,var(--gold),var(--red),var(--teal));
+    transition:width .35s ease;
+  }
+  .hw-verdict{
+    font-size:12.5px;line-height:1.4;color:var(--ink);font-style:italic;
+  }
+  .hw-bench{
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    padding:11px 14px;display:flex;flex-direction:column;gap:3px;
+  }
+  .hw-bench-label{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:#D9C77E;
+  }
+  .hw-bench-name{
+    font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:#fff;line-height:1.1;
+  }
+  .hw-bench-note{font-size:11.5px;color:#D9CDB4;line-height:1.4}
+
+  /* NY state map */
+  .ny-map-wrap{
+    display:grid;grid-template-columns:1.5fr 1fr;gap:14px;flex:none;
+    border:1px solid var(--ink);background:var(--paper-2);padding:9px 12px;
+  }
+  .ny-map{width:100%;height:auto;display:block;background:var(--paper)}
+  .ny-legend{
+    display:flex;flex-direction:column;gap:6px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--ink);justify-content:center;
+  }
+  .ny-legend .leg-item{display:flex;gap:8px;align-items:flex-start}
+  .ny-legend .leg-num{
+    flex:none;width:20px;height:20px;border-radius:50%;
+    background:var(--red);color:var(--paper);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:600;line-height:1;font-family:'Fraunces',serif;
+  }
+  .ny-legend .leg-body{display:flex;flex-direction:column;gap:1px}
+  .ny-legend .leg-name{font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.04em;font-family:'Spline Sans',sans-serif}
+  .ny-legend .leg-meta{font-size:9.5px;color:var(--ink-soft);letter-spacing:.08em}
+
+  /* inline mini-lens chip (case rows) */
+  .cr-lens{
+    display:inline-flex;flex-wrap:wrap;gap:9px;margin-top:5px;
+    border:1px solid var(--ink);background:var(--paper);
+    padding:4px 9px;font-family:'IBM Plex Mono',monospace;font-size:9px;
+    letter-spacing:.08em;color:var(--ink-soft);align-self:flex-start;
+  }
+  .cr-lens .cl-item{display:inline-flex;align-items:center;gap:3px}
+  .cr-lens .cl-lbl{color:var(--ink-soft);text-transform:uppercase}
+  .cr-lens .cl-val{font-family:'Fraunces',serif;font-size:12px;font-weight:600;color:var(--red);line-height:1}
+  .cr-lens .cl-dots{display:inline-flex;gap:1.5px;margin-left:1px}
+  .cr-lens .cl-dots .d{width:4.5px;height:4.5px;border-radius:50%;border:1px solid var(--ink);display:inline-block}
+  .cr-lens .cl-dots .d.on{background:var(--red);border-color:var(--red)}
+  .cr-lens .cl-legend{
+    color:var(--ink-soft);font-style:italic;font-size:8.5px;
+    border-left:1px solid var(--line);padding-left:9px;
+  }
+
+  /* interactive scaling tabs */
+  .scale-tabs{display:flex;gap:8px;flex:none}
+  .scale-tab{
+    flex:1;border:1px solid var(--ink);background:var(--paper-2);color:var(--ink);
+    padding:8px 12px 9px;cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;
+    letter-spacing:.08em;text-align:center;
+    transition:all .18s ease;
+    display:flex;flex-direction:column;align-items:center;gap:0;
+  }
+  .scale-tab small{font-size:9.5px;color:var(--ink-soft);margin-top:1px;letter-spacing:.04em;font-weight:400}
+  .scale-tab:hover{background:var(--paper-3)}
+  .scale-tab.active{background:var(--red);color:var(--paper);border-color:var(--red)}
+  .scale-tab.active small{color:#F4E7D6}
+  .scale-bar-wrap{flex:none;margin:2px 0 6px;position:relative}
+  .scale-bar{
+    height:8px;background:var(--paper-2);border:1px solid var(--ink);
+    position:relative;overflow:hidden;
+  }
+  .scale-fill{
+    height:100%;background:linear-gradient(90deg,var(--gold),var(--red));
+    transition:width .55s cubic-bezier(.4,.0,.2,1);
+  }
+  .scale-ticks{
+    position:relative;height:14px;
+    font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-soft);
+    letter-spacing:.05em;
+  }
+  .scale-ticks span{position:absolute;top:2px;transform:translateX(-50%)}
+  .scale-panels{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+  .scale-panel{display:none;flex:1;flex-direction:column;gap:8px}
+  .scale-panel.active{display:flex;animation:scaleFadeIn .28s ease}
+  .scale-panel h3{font-size:19px;margin-bottom:2px;color:var(--red)}
+  @keyframes scaleFadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  /* doc-snippet (faux document excerpt) */
+  .doc-snippet{
+    background:#F5EDD8;
+    border:1px solid var(--ink-soft);
+    padding:9px 12px 10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;line-height:1.5;color:var(--ink);
+    position:relative;
+    box-shadow:0 2px 6px rgba(33,30,26,.12);
+  }
+  .doc-snippet.rotL{transform:rotate(-.5deg)}
+  .doc-snippet.rotR{transform:rotate(.45deg)}
+  .doc-snippet::before{
+    content:"DOC";position:absolute;top:-7px;left:8px;
+    background:var(--ink);color:var(--paper);
+    padding:2px 6px;font-size:8px;letter-spacing:.22em;
+  }
+  .doc-snippet .doc-meta{
+    font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--red);border-bottom:1px solid var(--line);
+    padding-bottom:3px;margin-bottom:5px;
+  }
+  .doc-snippet .doc-body{font-style:italic;font-size:11px}
+  .doc-snippet .redact{
+    background:var(--ink);color:transparent;
+    padding:0 14px;margin:0 2px;user-select:none;border-radius:1px;
+    display:inline-block;height:11px;vertical-align:middle;
+  }
+
+  /* tactic diagram */
+  .tactic-diagram{
+    display:flex;align-items:stretch;gap:6px;flex:none;margin-top:4px;
+  }
+  .td-step{
+    flex:1;border:1px solid var(--ink);background:var(--paper);
+    padding:6px 8px;
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;line-height:1.35;
+    letter-spacing:.04em;color:var(--ink);
+    display:flex;flex-direction:column;gap:1px;
+  }
+  .td-step .td-label{
+    font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);
+  }
+  .td-arrow{
+    align-self:center;
+    font-family:'Fraunces',serif;font-size:18px;color:var(--red);font-weight:600;
+  }
+
+  @media (max-width:1100px){
+    .slide{padding:40px 46px 56px}
+    h1{font-size:54px}h2{font-size:30px}
+    .folio,.kicker{left:46px;right:46px}
+    .lens-corner{right:46px;top:40px}
+    #notePanel{width:calc(100vw - 48px)}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="stage">
+
+<!-- ============ 1 · TITLE ============ -->
+<section class="slide title-slide active">
+  <div class="body">
+    <div class="eyebrow">Session 4 · Phase II · Design an Agrarian Industrial Commune</div>
+    <h1>Contemporary<br>Communes</h1>
+    <div class="title-rule"></div>
+    <h2 style="color:var(--red);font-size:34px">Models that work today</h2>
+    <div class="title-meta">
+      <b>The Convent</b> · Greenpoint, Brooklyn<br>
+      Twin Oaks &amp; the FEC · Foundation for Intentional Community · Global Ecovillage Network ·<br>
+      Findhorn · Damanhur · Dancing Rabbit · Ganas · Bruderhof · Camphill · Mondragón
+    </div>
+  </div>
+  <div class="qr-block">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=https%3A%2F%2Fronturetzky.github.io%2Fsession4-non-weird-communes%2F" alt="QR code to deck">
+    <div class="qr-cap">Scan to open the deck<br>ronturetzky.github.io/<br>session4-non-weird-communes</div>
+  </div>
+  <div class="folio"><span>Contemporary Communes</span><span class="seg">Contemporary communes that work</span></div>
+</section>
+
+<!-- ============ 2 · TONIGHT IN ONE SENTENCE (reframed) ============ -->
+<section class="slide">
+  <div class="kicker"><span>Tonight in one sentence</span><span class="seg">02</span></div>
+  <div class="body">
+    <h2>Last week the theory. Tonight the practice.</h2>
+    <p class="lede">Session&nbsp;3 was the classical canon — More, Owen, Fourier, the anarchists. Tonight we look at the contemporary communes <strong>that are running right now</strong>: Twin Oaks, Findhorn, Damanhur, Dancing Rabbit, Ganas, Bruderhof — and the federations (FEC, FIC, GEN) holding the whole movement together. Same five lenses as last week, scored in the corner of each slide. Plus a closing three-slide deep-dive on Mondragón — the cooperative cousin whose institutional machinery is the most fully developed in the movement.</p>
+    <div class="cols c3" style="flex:none;margin-top:4px">
+      <div class="card"><span class="tag">Same instrument</span><h3>The five lenses</h3><p style="font-size:12.5px;color:var(--ink-soft)">Property · Governance · Labor · Membership · Outside — scored 0–3, exactly as last week. Shown in the corner of every case slide.</p></div>
+      <div class="card dark"><span class="tag">New question</span><h3>What makes them work?</h3><p style="font-size:12.5px;color:#D9CDB4">Session 3 scored <em>positions</em>. Tonight we isolate the <strong style="color:#fff">six recurring inventions</strong> that show up across every long-running case.</p></div>
+      <div class="card"><span class="tag">The payoff</span><h3>A durability toolkit</h3><p style="font-size:12.5px;color:var(--ink-soft)">Six concrete inventions you can borrow straight into your own values statement. Bring last week's draft for the exercise.</p></div>
+    </div>
+  </div>
+  <div class="note"><b>Framing.</b> Same instrument, pointed at things actually running today — and a clearer line between communes and the cooperative structures that learn from them.</div>
+</section>
+
+<!-- ============ 3 · DEFINITIONS — commune / IC / ecovillage ============ -->
+<section class="slide">
+  <div class="kicker"><span>Definitions · the three categories tonight</span><span class="seg">03</span></div>
+  <div class="body">
+    <h2>What a commune is — and the two adjacent forms</h2>
+    <div class="cols c3">
+      <div class="card red">
+        <span class="tag" style="color:#F0D9C2">Category 1 · the strict sense</span>
+        <h3 style="color:#fff">Commune</h3>
+        <ul class="dense" style="margin-top:3px">
+          <li style="color:#F4E7D6"><strong style="color:#fff">Shared residence.</strong> Members live on the same land in shared or adjacent buildings.</li>
+          <li style="color:#F4E7D6"><strong style="color:#fff">Means of subsistence pooled.</strong> Income, food, housing, healthcare — at least one, usually most.</li>
+          <li style="color:#F4E7D6"><strong style="color:#fff">Direct self-governance.</strong> An assembly of members holds final authority; no external owner.</li>
+          <li style="color:#F4E7D6"><strong style="color:#fff">Real membership filter.</strong> Visit → candidacy → vote. Not "anyone who shows up."</li>
+          <li style="color:#F4E7D6"><strong style="color:#fff">Internal economy.</strong> A way to produce or earn for the whole, not just individuals.</li>
+          <li style="color:#F4E7D6"><strong style="color:#fff">Lock against private extraction.</strong> Members can't cash out personal shares.</li>
+        </ul>
+        <p style="font-size:11px;color:#F0D9C2;line-height:1.4"><em>Cases:</em> <a href="https://www.twinoaks.org/" style="color:#fff">Twin Oaks</a> · <a href="https://www.acorncommunity.org/" style="color:#fff">Acorn</a> · <a href="https://www.bruderhof.com/" style="color:#fff">Bruderhof</a> · <a href="https://www.nomadelfia.it/" style="color:#fff">Nomadelfia</a> · <a href="https://www.ganas.org/" style="color:#fff">Ganas</a> · <a href="https://camphillvillage.org/" style="color:#fff">Camphill</a> · <a href="https://catholicworker.org/" style="color:#fff">Catholic Worker</a> · Yamagishi.</p>
+      </div>
+      <div class="card dark">
+        <span class="tag">Category 2 · the wider tent</span>
+        <h3 style="color:#fff">Intentional Community (IC)</h3>
+        <ul class="dense" style="margin-top:3px">
+          <li style="color:#E3D8BF"><strong style="color:#fff">Deliberate choice.</strong> A group chose to live together — not random neighbors.</li>
+          <li style="color:#E3D8BF"><strong style="color:#fff">Shared values or purpose.</strong> A common direction the group can articulate.</li>
+          <li style="color:#E3D8BF"><strong style="color:#fff">Some shared infrastructure.</strong> A common house, common land, common labor, or common money — at minimum one.</li>
+          <li style="color:#E3D8BF"><strong style="color:#fff">Some membership process.</strong> Light filter at minimum; multi-year at maximum.</li>
+          <li style="color:#E3D8BF"><strong style="color:#fff">Property can be private.</strong> Members may own their homes outright (cohousing) or hold a lease (CLT).</li>
+          <li style="color:#E3D8BF"><strong style="color:#fff">Income does <em>not</em> have to be pooled.</strong> What distinguishes IC from commune.</li>
+        </ul>
+        <p style="font-size:11px;color:#D9C77E;line-height:1.4"><em>Body:</em> <a href="https://www.ic.org/" style="color:#fff">Foundation for Intentional Community</a> · 1,300+ in directory · <em>every commune is an IC; not every IC is a commune.</em></p>
+      </div>
+      <div class="card gold">
+        <span class="tag" style="color:var(--gold)">Category 3 · the ecological wing</span>
+        <h3>Ecovillage</h3>
+        <ul class="dense" style="margin-top:3px">
+          <li><strong>Ecological design first.</strong> Permaculture, regenerative agriculture, low-impact building, biodiversity.</li>
+          <li><strong>Renewable energy.</strong> On-site solar, wind, biogas; often off-grid.</li>
+          <li><strong>Closed-loop water.</strong> Greywater, composting toilets; ~50–70% reduction in water use.</li>
+          <li><strong>Common house + shared meals.</strong> Cohousing-style social infrastructure at the geometric center.</li>
+          <li><strong>Trained in a curriculum.</strong> Gaia Education's EDE certificate; UNESCO-recognized; ~30,000 graduates.</li>
+          <li><strong>Audited against UN SDGs.</strong> All 17 Sustainable Development Goals mapped annually by GEN.</li>
+        </ul>
+        <p style="font-size:11px;line-height:1.4"><em>Body:</em> <a href="https://ecovillage.org/">Global Ecovillage Network (GEN)</a> · ~10,000 worldwide · 5 regional federations · UN ECOSOC consultative status since 2000.</p>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <span class="tag" style="color:#D9C77E">The Venn in one line</span>
+      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">Commune ⊂ Intentional Community.</strong> Ecovillage overlaps both — some are full communes (Twin Oaks, Dancing Rabbit), some commune-adjacent (EcoVillage at Ithaca). Mondragón closes the deck as a <em>cooperative federation</em>, not a commune — borrowable institutional toolkit.</p>
+    </div>
+  </div>
+  <div class="note"><b>The discipline.</b> We'll name each case by category. Mondragón gets its own closing section as a <em>cooperative federation</em>, not a commune — because its institutional toolkit is borrowable across the whole movement.</div>
+</section>
+
+<!-- ============ NEW · IC DEEP DIVE ============ -->
+<section class="slide">
+  <div class="kicker"><span>The model · intentional community in depth</span><span class="seg">00</span></div>
+  <div class="body">
+    <h2>Intentional Community — the wider model</h2>
+    <p class="lede" style="margin-bottom:0">An IC is <strong>any group that has deliberately chosen to live together around shared values, structures, or purpose</strong> — and built the infrastructure to do it. Term coined ~1948 in the Fellowship of Intentional Communities (now FIC). 1,300+ in the directory; estimated 10,000+ worldwide. <em>Every commune is an IC; not every IC is a commune.</em></p>
+    <div class="cols c4" style="flex:none">
+      <div class="card tight">
+        <span class="tag">Subtype</span>
+        <h3 style="font-size:15px">Commune / income-sharing</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/twin-oaks-virginia-commune-buildings-overview/320/180" alt="Twin Oaks"></div>
+        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Full economic pooling, shared residence. The strict sense.</p>
+        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.twinoaks.org/">Twin Oaks</a>, <a href="https://www.bruderhof.com/">Bruderhof</a>, <a href="https://catholicworker.org/">Catholic Worker</a>, <a href="https://www.nomadelfia.it/">Nomadelfia</a>.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Subtype</span>
+        <h3 style="font-size:15px">Ecovillage</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/findhorn-foundation-scotland-ecovillage-homes/320/180" alt="Findhorn"></div>
+        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Organized around ecological design. Often partly income-sharing.</p>
+        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.findhorn.org/">Findhorn</a>, <a href="https://www.dancingrabbit.org/">Dancing Rabbit</a>, <a href="https://auroville.org/">Auroville</a>, <a href="https://www.damanhur.org/">Damanhur</a>.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Subtype</span>
+        <h3 style="font-size:15px">Cohousing</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/danish-cohousing-saettedammen-common-house/320/180" alt="Cohousing"></div>
+        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Private homes + shared common house. Light end of the spectrum.</p>
+        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> Sættedammen, <a href="https://ecovillageithaca.org/">EcoVillage at Ithaca</a>, <a href="https://www.cohousing.org/">US Cohousing Association</a>.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Subtype</span>
+        <h3 style="font-size:15px">Residential land trust</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/earthaven-ecovillage-north-carolina-common-land/320/180" alt="Earthaven"></div>
+        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Community owns land; members lease long-term.</p>
+        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.earthaven.org/">Earthaven</a>, <a href="https://www.newcommunitiesinc.com/">New Communities Inc.</a>, <a href="https://cltweb.org/">CLT Network</a>.</p>
+      </div>
+    </div>
+    <div class="cols c3" style="flex:none">
+      <div class="card tight">
+        <span class="tag">Subtype</span>
+        <h3 style="font-size:15px">Spiritual / religious</h3>
+        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Shared faith as the membrane.</p>
+        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://camphillvillage.org/">Camphill</a> (anthroposophy), <a href="https://www.bruderhof.com/">Bruderhof</a> (Anabaptist), <a href="https://www.siriuscommunity.org/">Sirius</a>, <a href="https://auroville.org/">Auroville</a> (integral yoga).</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Subtype</span>
+        <h3 style="font-size:15px">Student &amp; urban co-op housing</h3>
+        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Affordable shared housing within cities.</p>
+        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.nasco.coop/">NASCO</a> houses, NYC <a href="https://hdfccoalition.org/">HDFC co-ops</a>, <a href="https://www.bsc.coop/">Berkeley Student Cooperative</a>.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Subtype</span>
+        <h3 style="font-size:15px">Service-oriented</h3>
+        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Members live with the people they serve.</p>
+        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://catholicworker.org/">Catholic Worker</a>, <a href="https://www.larche.org/">L'Arche</a>, <a href="https://camphillvillage.org/">Camphill</a>.</p>
+      </div>
+    </div>
+    <div class="card dark tight" style="flex:none">
+      <span class="tag">What every long-running IC builds early</span>
+      <p style="font-size:12px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">A written covenant or bylaws · a membership process · a governance structure that scales past ~30 people · a conflict-resolution process · a financial structure with a savings cushion · a legal vehicle (nonprofit, LLC, CLT, or 501(c)(3)) · a spawning mechanism for when it outgrows itself.</strong></p>
+    </div>
+  </div>
+  <div class="srcs"><b>Sources</b>&nbsp; Diana Leafe Christian, <em>Creating a Life Together</em> (2003) · <a href="https://www.ic.org/directory/">FIC directory typology</a> · <em>Communities</em> magazine annual census · Geoph Kozeny, <em>Visions of Utopia</em> (documentary, 2003) · Rubin, Willis &amp; Ludwig, <em>ASR</em> 84(2), 2019.</div>
+</section>
+
+<!-- ============ NEW · ECOVILLAGE DEEP DIVE ============ -->
+<section class="slide">
+  <div class="kicker"><span>The model · ecovillage in depth</span><span class="seg">00</span></div>
+  <div class="body">
+    <h2>Ecovillage — the ecological wing of the IC family</h2>
+    <div class="cols c-photo-2" style="flex:none">
+      <div class="card tight">
+        <span class="tag">Where the term comes from</span>
+        <ul class="dense">
+          <li><strong>1991</strong> · The Danish-American couple <strong>Robert &amp; Diane Gilman</strong> publish <em>Ecovillages and Sustainable Communities</em> — a report commissioned by <strong>Gaia Trust</strong> (Hildur &amp; Ross Jackson, Denmark). The term <strong>"ecovillage" is coined in this report</strong>.</li>
+          <li><strong>1995</strong> · <strong>Global Ecovillage Network (GEN)</strong> founded at Findhorn, Scotland, after a Gaia Trust convening of 25 communities from 20 countries.</li>
+          <li><strong>1998</strong> · Findhorn becomes the first community to win <strong>UN Habitat Best Practice</strong> designation. Ecovillage enters mainstream sustainability vocabulary.</li>
+          <li><strong>2000</strong> · GEN granted <strong>UN ECOSOC consultative status</strong>.</li>
+          <li><strong>2005</strong> · <strong>Gaia Education</strong> launches <em>Ecovillage Design Education</em> (EDE) — UNESCO-recognized curriculum, now in 50+ countries.</li>
+          <li><strong>2015</strong> · GEN maps practice to <strong>all 17 UN Sustainable Development Goals</strong>; member projects audit annually.</li>
+          <li><strong>Today</strong> · 6,000+ listed; ~10,000 estimated worldwide.</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="quote" style="font-size:11.5px;padding:8px 12px">
+          "A human-scale, full-featured settlement in which human activities are harmlessly integrated into the natural world in a way that is supportive of healthy human development and can be successfully continued into the indefinite future."
+          <cite>— Robert &amp; Diane Gilman, <em>Ecovillages and Sustainable Communities</em>, Gaia Trust report, 1991</cite>
+        </div>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:110px">
+          <img src="https://picsum.photos/seed/findhorn-foundation-scotland-ecovillage-meeting-1995/720/300" alt="Findhorn 1995 GEN founding meeting">
+          <span class="photo-tag">Photo · Findhorn, 1995</span>
+          <span class="photo-cap">GEN founding convening · Findhorn Foundation</span>
+        </div>
+      </div>
+    </div>
+    <div class="cols c4" style="flex:none">
+      <div class="card tight">
+        <span class="tag" style="color:var(--gold)">Dimension 1</span>
+        <h3 style="font-size:15px">Social</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-social-circle-meeting-consensus/320/140" alt="Social"></div>
+        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Governance, consensus, conflict resolution, education, health, intergenerational care, conscious communication, inclusion of diversity.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag" style="color:var(--gold)">Dimension 2</span>
+        <h3 style="font-size:15px">Cultural</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-cultural-festival-art-ritual/320/140" alt="Cultural"></div>
+        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Shared rituals, art, worldview, festivals, intergenerational story, spirituality (any tradition or none), connection to place.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag" style="color:var(--gold)">Dimension 3</span>
+        <h3 style="font-size:15px">Ecological</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-permaculture-garden-natural-building/320/140" alt="Ecological"></div>
+        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Regenerative agriculture, permaculture, low-impact natural building, renewable energy, water cycling, soil restoration, biodiversity.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag" style="color:var(--gold)">Dimension 4</span>
+        <h3 style="font-size:15px">Economic</h3>
+        <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-local-economy-market-currency/320/140" alt="Economic"></div>
+        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Right livelihood, local exchange, community currency, cooperative enterprise, fair production, ethical investment.</p>
+      </div>
+    </div>
+    <div class="card dark tight" style="flex:none">
+      <span class="tag">Design patterns &amp; documented outcomes</span>
+      <p style="font-size:11.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Layout:</strong> pedestrian-first, cars perimeter · <strong style="color:#fff">Housing:</strong> south-facing passive-solar (60–90% heating reduction) · <strong style="color:#fff">Materials:</strong> straw bale, cob, rammed earth, hempcrete · <strong style="color:#fff">Food:</strong> on-site CSA, food forest (~50–80% of vegetables) · <strong style="color:#fff">Water:</strong> greywater + composting toilets (50–70% reduction) · <strong style="color:#fff">Energy:</strong> solar, wind, micro-hydro, biogas · <strong style="color:#fff">Common house</strong> at the geographic center · <strong style="color:#fff">CO₂ footprint half or less</strong> of national average (Findhorn: ½ UK · Dancing Rabbit: ~10% US).</p>
+    </div>
+  </div>
+  <div class="srcs"><b>Sources</b>&nbsp; Robert &amp; Diane Gilman, <em>Ecovillages and Sustainable Communities</em>, Gaia Trust, 1991 · Karen Litfin, <em><a href="https://www.wiley.com/en-us/Ecovillages%3A+Lessons+for+Sustainable+Community-p-9780745679488">Ecovillages: Lessons for Sustainable Community</a></em> (Polity, 2014) · <a href="https://ecovillage.org/about/about-gen/">GEN dimensions overview</a> · <a href="https://www.gaiaeducation.org/">Gaia Education curriculum</a> · Tinsley + George Findhorn footprint study, 2006 · Hildur Jackson &amp; Karen Svensson, eds., <em>Ecovillage Living</em> (Green Books, 2002).</div>
+</section>
+
+<!-- ============ 4 · COINTELPRO with quotes + QR codes ============ -->
+<section class="slide">
+  <div class="kicker"><span>Context · where the stereotype came from</span><span class="seg">04</span></div>
+  <div class="body">
+    <h2>The "weird commune" had help</h2>
+    <p class="lede" style="margin-bottom:0">From 1967, two US federal programs set out to surveil, disrupt and discredit the counterculture and the communal movement inside it. Both confirmed on the congressional record. Document excerpts below — QR codes go to the originals.</p>
+    <div class="cols c2">
+      <div class="card dark tight">
+        <span class="tag">FBI · COINTELPRO–New Left · 1968–71</span>
+        <ul class="dense" style="margin-top:3px">
+          <li>Counterintelligence Program targeting the New Left, launched by Hoover's directive of <strong style="color:#fff">14 May 1968</strong>.</li>
+          <li>~<strong style="color:#fff">285 documented actions</strong> against New Left individuals and groups; ~2,300 across all COINTELPROs.</li>
+          <li>Tactics: surveillance, infiltration, <strong style="color:#fff">"snitch jackets"</strong> (framing real activists as informants), poison-pen letters, planting forged news articles.</li>
+          <li>Exposed by the <strong style="color:#fff">1971 burglary of the FBI office in Media, PA</strong> by the Citizens' Commission to Investigate the FBI — files mailed to journalists, eventually published in <em>WaPo</em>.</li>
+          <li>Hoover terminated COINTELPRO 28 April 1971 — <em>two weeks after the Media files first surfaced in the press</em>.</li>
+        </ul>
+        <div class="doc-snippet rotL" style="margin-top:5px">
+          <div class="doc-meta">FBI HQ → ALL SACS · SAC LTR 100-449698 · 14 MAY 1968</div>
+          <div class="doc-body">"Counterintelligence and Special Operations &mdash; New Left. The purpose of this program is to <strong style="font-style:normal">expose, disrupt, and otherwise neutralize</strong> the activities of the various New Left organizations, their leadership and adherents. &hellip; The Bureau has been advised of <span class="redact"></span> instances of cooperation between the New Left and <span class="redact"></span>. &hellip; <strong style="font-style:normal">Frustrate every effort of these groups and individuals to consolidate their forces or to recruit new or youthful adherents.</strong>"</div>
+        </div>
+      </div>
+      <div class="card red tight">
+        <span class="tag" style="color:#F0D9C2">CIA · Operation CHAOS · 1967–74</span>
+        <ul class="dense" style="margin-top:3px">
+          <li>Domestic surveillance program — <strong style="color:#fff">illegal under CIA's own charter</strong>, which bars operations inside the US.</li>
+          <li>Officers infiltrated antiwar, Black-liberation and "counter-cultural" groups; first authorized by Richard Helms at LBJ's direct request, 1967.</li>
+          <li>~<strong style="color:#fff">300,000 American names</strong> in the CHAOS index; ~7,200 full personality files; ~13,000 subject files.</li>
+          <li>Exposed by Seymour Hersh, <em>NYT</em>, <strong style="color:#fff">22 December 1974</strong>. Investigated by the Rockefeller Commission (1975) and Church Committee (1975–76).</li>
+          <li>Terminated under DCI William Colby, 15 March 1974 — months before Hersh's exposé.</li>
+        </ul>
+        <div class="doc-snippet rotR" style="margin-top:5px">
+          <div class="doc-meta">NYT · FRONT PAGE A1 · 22 DEC 1974 · BY SEYMOUR HERSH</div>
+          <div class="doc-body">"Huge CIA Operation Reported in U.S. Against Antiwar Forces, Other Dissidents in Nixon Years. &hellip; The CIA, directly violating its charter, conducted a <strong style="font-style:normal">massive, illegal domestic intelligence operation</strong> during the Nixon Administration against the antiwar movement and other dissident groups in the United States &hellip; files on at least <strong style="font-style:normal">10,000 American citizens.</strong>"</div>
+        </div>
+      </div>
+    </div>
+    <div class="src-row">
+      <div class="src-card">
+        <div class="src-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fvault.fbi.gov%2Fcointel-pro%2Fnew-left" alt="QR FBI Vault"></div>
+        <div class="src-body">
+          <span class="src-label">Primary · FBI</span>
+          <h3>COINTELPRO–New Left files</h3>
+          <p>The original FBI documents, now declassified.</p>
+          <span class="src-url">vault.fbi.gov/cointel-pro/new-left</span>
+        </div>
+      </div>
+      <div class="src-card">
+        <div class="src-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fwww.intelligence.senate.gov%2Fsites%2Fdefault%2Ffiles%2F94755_III.pdf" alt="QR Church Committee"></div>
+        <div class="src-body">
+          <span class="src-label">Primary · Senate</span>
+          <h3>Church Committee Final Report, Book III</h3>
+          <p>1976 — the COINTELPRO section, with extensive quoted directives.</p>
+          <span class="src-url">intelligence.senate.gov/&hellip;/94755_III.pdf</span>
+        </div>
+      </div>
+      <div class="src-card">
+        <div class="src-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fwww.fordlibrarymuseum.gov%2Flibrary%2Fdocument%2F0005%2F1561495.pdf" alt="QR Rockefeller"></div>
+        <div class="src-body">
+          <span class="src-label">Primary · White House</span>
+          <h3>Rockefeller Commission Report</h3>
+          <p>1975, ch. 11 — Operation CHAOS findings.</p>
+          <span class="src-url">fordlibrarymuseum.gov/&hellip;/1561495.pdf</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · PROPAGANDA MECHANICS — quotes + QR codes ============ -->
+<section class="slide">
+  <div class="kicker"><span>Context · how perception was manufactured</span><span class="seg">05</span></div>
+  <div class="body">
+    <h2>Three tactics — input · mechanism · payoff</h2>
+    <p class="lede" style="margin-bottom:0">Surveillance gathers; propaganda shapes. The FBI's discredit campaign decomposes into three repeatable mechanisms. Each one had a documented input, a documented method, and a documented intended payoff.</p>
+    <div class="cols c3">
+      <div class="card tight">
+        <span class="tag">Tactic 1 · seed the press</span>
+        <div class="tactic-diagram">
+          <div class="td-step"><span class="td-label">Input</span>Reliable reporters w/ editor access</div>
+          <div class="td-arrow">→</div>
+          <div class="td-step"><span class="td-label">Mechanism</span>FBI supplies pre-framed "data" on squalor</div>
+          <div class="td-arrow">→</div>
+          <div class="td-step"><span class="td-label">Payoff</span>Mainstream reader sees commune = dirty, doomed</div>
+        </div>
+        <ul class="dense" style="margin-top:6px">
+          <li><strong>"Living conditions"</strong> — communal living — <strong>named in writing</strong> as a discredit target in FBI directives.</li>
+          <li>FBI supplied photos, anecdotes, "characters" briefings to friendly journalists in <em>Time</em>, <em>Reader's Digest</em>, regional papers.</li>
+          <li><strong>~2,300 separate COINTELPRO actions</strong> across all programs; ~285 against the New Left specifically.</li>
+          <li>Hoover personally signed off on "preferable" headlines.</li>
+        </ul>
+        <div class="doc-snippet" style="margin-top:5px">
+          <div class="doc-meta">FBI · DIRECTIVE FRAGMENT · 1968</div>
+          <div class="doc-body">"Cooperation of <strong style="font-style:normal">reliable news media sources</strong>&hellip; data depicting the <strong style="font-style:normal">scurrilous and depraved nature</strong> of many of the characters, activities, habits, and <strong style="font-style:normal">living conditions</strong> of the New Left adherents."</div>
+        </div>
+      </div>
+      <div class="card tight">
+        <span class="tag">Tactic 2 · forge the sources</span>
+        <div class="tactic-diagram">
+          <div class="td-step"><span class="td-label">Input</span>Movement letterhead + activist signatures</div>
+          <div class="td-arrow">→</div>
+          <div class="td-step"><span class="td-label">Mechanism</span>FBI fabricates communications, mails them out</div>
+          <div class="td-arrow">→</div>
+          <div class="td-step"><span class="td-label">Payoff</span>Activists isolated from family, fired, evicted</div>
+        </div>
+        <ul class="dense" style="margin-top:6px">
+          <li><strong>Snitch-jacketing:</strong> framing real activists as FBI informants → trust collapses inside the movement.</li>
+          <li><strong>Poison-pen letters</strong> to parents, employers, landlords — anonymous, often on stolen letterhead.</li>
+          <li><strong>Counterfeit articles</strong> placed under activists' bylines without consent.</li>
+          <li>Specific documented cases: Jean Seberg (driven to suicide by anonymous letters), the Black Panther / US org rift in LA (snitch jacketing).</li>
+          <li>Anonymous calls to spouses about fictional affairs to wreck marriages.</li>
+        </ul>
+        <div class="doc-snippet" style="margin-top:5px">
+          <div class="doc-meta">CHURCH CMTE FINAL REPORT BK III · p. 23</div>
+          <div class="doc-body">"Anonymous letters were used to <strong style="font-style:normal">disrupt marriages</strong>&hellip; to embarrass and discredit&hellip; letters were sent to parents, employers, university administrators, landlords, <span class="redact"></span> and to the targets themselves."</div>
+        </div>
+      </div>
+      <div class="card tight">
+        <span class="tag">Tactic 3 · starve the channel</span>
+        <div class="tactic-diagram">
+          <div class="td-step"><span class="td-label">Input</span>Underground papers carrying commune know-how</div>
+          <div class="td-arrow">→</div>
+          <div class="td-step"><span class="td-label">Mechanism</span>Arrest vendors, harass printers, intercept mail</div>
+          <div class="td-arrow">→</div>
+          <div class="td-step"><span class="td-label">Payoff</span>No counter-narrative → FBI framing dominates</div>
+        </div>
+        <ul class="dense" style="margin-top:6px">
+          <li><strong>The underground press</strong> (1965–74) was the channel for <em>practical</em> commune knowledge — land-find listings, legal templates, governance how-tos, recipes, building plans, mailing lists.</li>
+          <li><strong>1971: 400+ underground papers</strong> in circulation. <strong>1974: fewer than 50</strong>. The collapse was not organic.</li>
+          <li><strong>Vendor sweeps:</strong> selling <em>Rat</em>, <em>The Black Panther</em>, <em>The Berkeley Barb</em> got people arrested in waves on obscenity / vagrancy charges.</li>
+          <li><strong>Print-shop pressure:</strong> FBI leaned on commercial printers to refuse the jobs; landlords evicted print shops; banks froze accounts; the Post Office "lost" subscriber mailings.</li>
+          <li><strong>Why it matters:</strong> cut the channel and a would-be commune-founder can't learn how — has to start from scratch, with no peer network, no manual, no contacts. <em>This is the tactic that produced the longest-lasting damage.</em></li>
+        </ul>
+        <div class="doc-snippet" style="margin-top:5px">
+          <div class="doc-meta">RIPS · PEN AMERICAN CENTER · 1981 · p. 16</div>
+          <div class="doc-body">"By 1971, more than <strong style="font-style:normal">400 underground papers</strong> existed&hellip; By 1974 fewer than 50 survived&hellip; the FBI's program of harassment was a primary cause."</div>
+        </div>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <div class="quote" style="background:rgba(255,255,255,.06);border-color:#D9C77E;color:#EDE2C9">
+        "Frustrate every effort of these groups and individuals to consolidate their forces or to <strong style="font-style:normal;color:#fff">recruit new or youthful adherents</strong>."
+        <cite style="color:#D9C77E">— Hoover, 14 May 1968 directive (Church Committee Report, Book III, p. 17). The directive named recruitment as the target — and communal living was a recruitment vector.</cite>
+      </div>
+    </div>
+    <div class="src-row">
+      <div class="src-card">
+        <div class="src-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fvault.fbi.gov%2Fcointel-pro" alt="QR FBI"></div>
+        <div class="src-body">
+          <span class="src-label">Primary · FBI Vault</span>
+          <h3>COINTELPRO main collection</h3>
+          <p>All COINTELPRO programs · scanned originals.</p>
+          <span class="src-url">vault.fbi.gov/cointel-pro</span>
+        </div>
+      </div>
+      <div class="src-card">
+        <div class="src-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fwww.britannica.com%2Ftopic%2FCOINTELPRO" alt="QR Britannica"></div>
+        <div class="src-body">
+          <span class="src-label">Encyclopaedic</span>
+          <h3>Britannica · COINTELPRO</h3>
+          <p>Concise overview with cited sources.</p>
+          <span class="src-url">britannica.com/topic/COINTELPRO</span>
+        </div>
+      </div>
+      <div class="src-card">
+        <div class="src-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fwww.penguinrandomhouse.com%2Fbooks%2F115218%2Fthe-burglary-by-betty-medsger%2F" alt="QR The Burglary"></div>
+        <div class="src-body">
+          <span class="src-label">Book · journalism</span>
+          <h3>Betty Medsger · <em>The Burglary</em> (2014)</h3>
+          <p>The story of the 1971 Media, PA break-in that exposed COINTELPRO.</p>
+          <span class="src-url">The Burglary · Penguin Random House</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THREAT (moved before COINTELPRO) ============ -->
+<section class="slide">
+  <div class="kicker"><span>The stakes · why this is — and was — a structural threat</span><span class="seg">00</span></div>
+  <div class="body">
+    <h2>What communes-at-scale would dismantle</h2>
+    <p class="lede" style="margin-bottom:0">Six load-bearing assumptions of Western consumer capitalism stop working when enough people opt out. The threat was never the lifestyle — it was the structural consequence. <em>This is why the propaganda program covered on the next two slides existed.</em></p>
+    <div class="cols c3" style="grid-template-rows:1fr 1fr">
+      <div class="card tight">
+        <span class="tag">Pillar 1 · land as speculation</span>
+        <h3>Real estate stops appreciating</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Real estate is the single biggest household-wealth store in the US and the basis of municipal tax revenue. CLTs and commune ownership <strong>remove land from speculation permanently</strong>. At 10–15% of housing supply: prices flatten; the rentier class loses leverage; municipal tax bases restructure.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Pillar 2 · the nuclear family</span>
+        <h3>The atomic consumption unit dissolves</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Western consumer capitalism is designed around the single household — each owning a car, washer, lawnmower, set of tools. Communes share. At scale: <strong>consumer-durables market contracts 30–40%</strong>; the gendered extraction of unpaid care labor restructures.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Pillar 3 · wage labor</span>
+        <h3>The reservation wage rises</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Wage labor depends on workers having <em>no</em> alternative subsistence. Communes provide one. At scale: employers must compete with a non-wage option; <strong>wages rise</strong> across the labor market; bargaining power shifts; the threat of unemployment loses its disciplinary force.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Pillar 4 · the debt economy</span>
+        <h3>The discipline mechanism weakens</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Personal debt — mortgages, student loans, credit cards, auto — is the primary economic discipline on US adults. Commune members <strong>often carry none</strong>. At scale: credit-extraction industry contracts; political coercion via debt-fear weakens; people can quit, protest, organize, refuse.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Pillar 5 · state monopoly on welfare</span>
+        <h3>Mutual aid replaces means-testing</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">The state derives legitimacy from organizing welfare, childcare, eldercare, healthcare-of-last-resort. Communes deliver internally (PEACH, Lagun Aro, Camphill households, Catholic Worker hospitality). At scale: tax base shifts; <strong>military recruitment drops</strong> where the commune is pacifist.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Pillar 6 · cultural atomization</span>
+        <h3>Collective action becomes easier</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Atomized individuals are easier to govern, advertise to, and politically discipline. Communes break atomization at the household level. At scale: <strong>mass political organization becomes structurally cheaper</strong>; advertising effectiveness drops; protest and strike capacity rises.</p>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <p style="font-size:13px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">The summary in one line.</strong> A commune at scale doesn't just feed and house people — it <em>removes them from six markets and one disciplinary apparatus</em>. <strong style="color:#fff">That's the structural fact</strong> behind the FBI and CIA programs on the next two slides — and behind the soft suppression still operating today.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE SCALING ============ -->
+<section class="slide" id="scalingSlide">
+  <div class="kicker"><span>The stakes · scale scenarios · <b style="color:var(--red)">click a percentage</b></span><span class="seg">00</span></div>
+  <div class="body">
+    <h2>At 1% · 5% · 10% · 20% — interactive</h2>
+    <p class="lede" style="margin-bottom:0">Click each scale to see what level of commune adoption would do to housing, labor, consumer markets and politics. The horizontal bar shows the share of US adults at that scale.</p>
+    <div class="scale-tabs">
+      <button class="scale-tab active" data-scale="1">1%<small>~2.6M adults</small></button>
+      <button class="scale-tab" data-scale="5">5%<small>~13M adults</small></button>
+      <button class="scale-tab" data-scale="10">10%<small>~26M adults</small></button>
+      <button class="scale-tab" data-scale="20">20%<small>~52M adults</small></button>
+    </div>
+    <div class="scale-bar-wrap">
+      <div class="scale-bar"><div class="scale-fill" id="scaleFill" style="width:1%"></div></div>
+      <div class="scale-ticks">
+        <span style="left:1%">1%</span><span style="left:5%">5%</span><span style="left:10%">10%</span><span style="left:20%">20%</span><span style="left:50%">50%</span><span style="left:100%">100%</span>
+      </div>
+    </div>
+    <div class="scale-panels">
+      <div class="scale-panel active" data-scale="1">
+        <h3>Today · an interesting subculture</h3>
+        <div class="cols c3">
+          <div class="card tight">
+            <span class="tag">Where we are now</span>
+            <ul class="dense">
+              <li>~<strong>2.6M Americans</strong> in some form of IC</li>
+              <li>FIC: 1,300+ directory listings</li>
+              <li>FEC: ~250 income-sharing adults</li>
+              <li>GEN: ~10,000 ecovillages globally</li>
+              <li>Bruderhof NY State: ~3,000 alone</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">No structural market effects</span>
+            <ul class="dense">
+              <li>Housing: no measurable price effect at this scale</li>
+              <li>Labor: no economy-wide bargaining shift</li>
+              <li>Consumer: niche market for sustainable goods</li>
+              <li>Politics: ICs treated as curiosities, occasionally as cults</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">Historical reference</span>
+            <p style="font-size:12px">Smaller in absolute number than the 1840s utopian wave at peak (Brook Farm + Oneida + Shakers ≈ 6,000 in a US population of 17M).</p>
+            <p style="font-size:12px;margin-top:4px"><strong>State posture:</strong> benign neglect plus media stereotyping.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale-panel" data-scale="5">
+        <h3>The ecosystem becomes visible</h3>
+        <div class="cols c3">
+          <div class="card tight">
+            <span class="tag">Population</span>
+            <ul class="dense">
+              <li>~<strong>13M Americans</strong> in IC structures</li>
+              <li>Comparable to current US Mormon population (~6.7M LDS) <em>×2</em></li>
+              <li>Sufficient density for FIC-scale federations in every state</li>
+              <li>"There's a commune two towns over" becomes ordinary</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">First-order market effects</span>
+            <ul class="dense">
+              <li><strong>Housing:</strong> measurable downward pressure in college towns &amp; rural states; flat or falling rents in IC-dense counties</li>
+              <li><strong>Labor:</strong> tight regional markets see visible wage gains; "I'll go live at the commune" becomes a real bargaining chip</li>
+              <li><strong>Consumer:</strong> durables market contracts 5–10%</li>
+              <li><strong>Politics:</strong> zoning fights become regional issues; state-level IC caucuses form</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">Historical reference</span>
+            <p style="font-size:12px">Proportional to <strong>Israel's kibbutz peak</strong> (~7% of national population, 1950s). At that scale, Israel built kibbutz-friendly tax and land law.</p>
+            <p style="font-size:12px;margin-top:4px"><strong>State posture:</strong> bidirectional — both incentives and restrictions begin appearing in state legislatures.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale-panel" data-scale="10">
+        <h3>A structural challenge to consumer capitalism</h3>
+        <div class="cols c3">
+          <div class="card tight">
+            <span class="tag">Population</span>
+            <ul class="dense">
+              <li>~<strong>26M Americans</strong> in IC structures</li>
+              <li>Comparable to US Catholic school + college population combined</li>
+              <li>Sufficient to support major national political coalition</li>
+              <li>IC is now a recognized career path, not an exit</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">Second-order market threat</span>
+            <ul class="dense">
+              <li><strong>Housing:</strong> structural threat to single-family-zoning politics; Sun Belt suburbs lose price growth</li>
+              <li><strong>Labor:</strong> economy-wide wage gains for low/mid-wage workers; service-sector restructures</li>
+              <li><strong>Consumer:</strong> 20–30% durables market contraction; major chains restructure or close</li>
+              <li><strong>Mortgage industry:</strong> visibly pressured; default rates fall but volume falls more</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">State responds in earnest</span>
+            <p style="font-size:12px">Active federal attention: federal incentive (housing supply!) vs federal restriction (tax classification, group-living licensure). Both conservative and progressive coalitions try to claim the model.</p>
+            <p style="font-size:12px;margin-top:4px"><strong>New regulatory category</strong> emerges between nonprofit and corporation.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale-panel" data-scale="20">
+        <h3>A different political economy</h3>
+        <div class="cols c3">
+          <div class="card tight">
+            <span class="tag">Population</span>
+            <ul class="dense">
+              <li>~<strong>52M Americans</strong> in IC structures</li>
+              <li>Comparable to current US Hispanic population in proportional terms</li>
+              <li>Major economic force; not a subculture</li>
+              <li>IC is the default option for under-35 housing</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">System-level effects</span>
+            <ul class="dense">
+              <li><strong>Real estate speculation</strong> craters in IC-receptive regions</li>
+              <li><strong>Municipal tax bases</strong> restructure around production rather than property</li>
+              <li><strong>Wage labor</strong> as universal model fundamentally challenged</li>
+              <li><strong>Consumer durables industry</strong> reorganizes around shared use</li>
+              <li><strong>Childcare + eldercare</strong> markets contract substantially</li>
+            </ul>
+          </div>
+          <div class="card tight">
+            <span class="tag">Historical scale</span>
+            <p style="font-size:12px">Comparable to the <strong>19th-century UK cooperative movement</strong> at peak — when ~1 in 3 British households held a co-op share. That movement reshaped UK retail, banking, insurance, housing for a century.</p>
+            <p style="font-size:12px;margin-top:4px"><strong>State posture:</strong> property law, family law, tax law, zoning law all under pressure to adapt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">Why 2026 is structurally different from 1976</strong> — housing/income ratio detached for under-40s · loneliness epidemic declared by Surgeon General (2023) · AI/automation questioning wage labor · climate forcing low-footprint living · Gen Z trajectory reversing 1990s assumptions · infrastructure mature (FIC, GEN, FEC didn't exist in 1965). <strong style="color:#fff">The opening is now.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · DIVIDER — broken into components ============ -->
+<section class="slide divider">
+  <div class="body">
+    <div class="big-num">PART ONE — CONTEMPORARY COMMUNE PRACTICE</div>
+    <h1>Six built models.<br>One closing case.</h1>
+    <div class="cols c3" style="flex:none;margin-top:24px">
+      <div class="card ink">
+        <span class="tag" style="color:#D9C77E">Communes proper</span>
+        <ul style="margin-top:4px;color:#EDE2C9">
+          <li style="color:#EDE2C9">Twin Oaks &amp; the FEC</li>
+          <li style="color:#EDE2C9">FIC — the movement infrastructure</li>
+          <li style="color:#EDE2C9">Ecovillages &amp; GEN</li>
+        </ul>
+      </div>
+      <div class="card dark">
+        <span class="tag">Communes by region</span>
+        <ul style="margin-top:4px;color:#EDE2C9">
+          <li style="color:#EDE2C9">Italian communes — Nomadelfia · Damanhur · Torri Superiore</li>
+          <li style="color:#EDE2C9">New York &amp; NYC communes — Ganas · Bruderhof · Camphill · Catholic Worker</li>
+          <li style="color:#EDE2C9">Land-trust-hosted ICs — Ithaca · Earthaven · Sirius</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <span class="tag" style="color:var(--gold)">Closing case · cooperative cousin</span>
+        <ul style="margin-top:4px">
+          <li>Mondragón — history &amp; the ten principles</li>
+          <li>Mondragón — the machinery</li>
+          <li>Mondragón — lessons, critiques, transferable insights</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:18px">Each case slide has its <strong>five-lens score</strong> in the top-right corner (Property · Governance · Labor · Membership · Outside, 0–3). Pictures, links and bullet detail in the body.</p>
+  </div>
+  <div class="folio"><span>Contemporary Communes</span><span class="seg">Part One</span></div>
+</section>
+
+<!-- ============ FIC (now Case 1, moved before Twin Oaks) ============ -->
+<section class="slide">
+  <div class="kicker"><span>Case 1 · FIC · <b style="color:var(--red)">the IC movement's connective tissue</b></span><span class="seg">08</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">Movement scale</div>
+    <div class="lc-row"><span class="lc-label">Listed</span><span class="lc-val">1,300+</span></div>
+    <div class="lc-row"><span class="lc-label">Communes*</span><span class="lc-val">~250</span></div>
+    <div class="lc-row"><span class="lc-label">Founded</span><span class="lc-val">1937 / 1986</span></div>
+    <div class="lc-row"><span class="lc-label">Magazine</span><span class="lc-val">Communities</span></div>
+    <div class="lc-foot">*self-reported income-sharing</div>
+  </div>
+  <div class="body">
+    <h2>Foundation for Intentional Community</h2>
+    <p class="lede" style="margin-bottom:0">The clearinghouse the 19th-century utopians never had. Originally the Fellowship of Intentional Communities (1937, dormant after WWII), <strong>relaunched 1986 as FIC</strong> by Geoph Kozeny, Laird Schaub and others. Why we open with FIC: nothing about Twin Oaks, Bruderhof, Camphill or the ecovillage network makes sense without the directory, magazine, and consulting body that holds the movement together.</p>
+    <div class="cols c-photo-2">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="card tight">
+          <span class="tag">What FIC actually does</span>
+          <ul class="dense">
+            <li><strong>The Directory</strong> · <a href="https://www.ic.org/directory/">ic.org/directory</a> — 1,300+ listed communities, searchable by structure, status, location, openness to new members.</li>
+            <li><strong><em>Communities</em> magazine</strong> · quarterly since 1972; the field's longest-running journal of practice.</li>
+            <li><strong>Books</strong> · <em>Creating a Life Together</em> (Christian, 2003) — the de-facto how-to manual for forming a commune in the US.</li>
+            <li><strong>Consulting</strong> · technical assistance from Diana Leafe Christian, Tree Bressen, others.</li>
+            <li><strong>Conferences</strong> · North American Communities Conference; Twin Oaks Communities Conference (annual).</li>
+            <li><strong>Online courses</strong> · sociocracy, consensus, conflict resolution, financial structures.</li>
+          </ul>
+        </div>
+        <div class="card dark tight">
+          <span class="tag">How FIC defines "intentional community"</span>
+          <p style="font-size:12px;color:#E3D8BF;line-height:1.5">FIC's working definition (from <a href="https://www.ic.org/" style="color:#fff">ic.org</a>): an IC is "<strong style="color:#fff">a group of people who have chosen to live together with a common purpose, working cooperatively to create a lifestyle that reflects their shared core values</strong>." Includes communes, cohousing, ecovillages, residential land trusts, urban housing co-ops, monastic and ashram communities. <strong style="color:#fff">Does not require</strong> shared property — but does require shared <em>intentionality</em>.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="photo-plate wide">
+          <img src="https://picsum.photos/seed/communities-magazine-fic-ic-org-publication-archive/720/360" alt="Communities magazine archive">
+          <span class="photo-tag">Photo · Communities magazine archive</span>
+          <span class="photo-cap">Foundation for Intentional Community · ic.org · since 1937</span>
+        </div>
+        <div class="card gold tight">
+          <span class="tag" style="color:var(--gold)">Member communities that qualify as communes</span>
+          <ul class="dense">
+            <li><strong><a href="https://www.twinoaks.org/">Twin Oaks</a></strong> (VA, 1967) — income-sharing, ~100 adults · FEC</li>
+            <li><strong><a href="https://www.acorncommunity.org/">Acorn Community</a></strong> (VA, 1993) — income-sharing, ~30 · FEC · seeds</li>
+            <li><strong><a href="https://www.eastwind.org/">East Wind</a></strong> (MO, 1974) — income-sharing, ~75 · FEC · nut butters</li>
+            <li><strong>Sandhill Farm</strong> (MO, 1974) — income-sharing, sorghum syrup · FEC</li>
+            <li><strong><a href="https://thefarmcommunity.com/">The Farm</a></strong> (TN, 1971) — once 1,500-strong commune, now ~200, partial income-sharing</li>
+            <li><strong><a href="https://camphillvillage.org/">Camphill Village USA</a></strong> (NY, 1961) — common purse · adults with developmental disabilities</li>
+            <li><strong><a href="https://www.bruderhof.com/">Bruderhof</a></strong> (multi-site) — Christian commune, full income-sharing, ~3,000 in NY State</li>
+            <li><strong><a href="https://www.dancingrabbit.org/">Dancing Rabbit</a></strong> (MO, 1997) — ecovillage with ecological covenant</li>
+            <li><strong><a href="https://www.siriuscommunity.org/">Sirius Community</a></strong> (MA, 1978) — spiritual ecovillage</li>
+            <li><strong>Padanaram Settlement</strong> (IN, 1966) — income-sharing, ~80 members</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">The one invention</strong> — a movement-scale knowledge commons. Forty years of accumulated practice, formalized into a directory, a how-to library, a peer network. Commune formation is <strong style="color:#fff">an order of magnitude cheaper</strong> than it was in 1968 because FIC exists. Founders can read, copy, and call. The next slide — Twin Oaks — is a working example built on this infrastructure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWIN OAKS (now Case 2 · expanded with FEC/PEACH/LEX/Acorn/Cambia) ============ -->
+<section class="slide">
+  <div class="kicker"><span>Case 2 · Twin Oaks &amp; the FEC · <b style="color:var(--red)">commune (income-sharing)</b></span><span class="seg">09</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">Five-lens score</div>
+    <div class="lc-row"><span class="lc-label">Property</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="lc-val">3</span></div>
+    <div class="lc-row"><span class="lc-label">Govern.</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="lc-val">3</span></div>
+    <div class="lc-row"><span class="lc-label">Labor</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="lc-val">3</span></div>
+    <div class="lc-row"><span class="lc-label">Member.</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">2</span></div>
+    <div class="lc-row"><span class="lc-label">Outside</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">2</span></div>
+    <div class="lc-foot">scale 0–3 · 5 lenses</div>
+  </div>
+  <div class="body">
+    <h2>Twin Oaks — income-sharing, 59 years in</h2>
+    <p class="lede" style="margin-bottom:0">Louisa, Virginia. Founded <strong>June 1967</strong>, loosely inspired by Skinner's <em>Walden Two</em> — behaviorism dropped early, egalitarianism kept. ~<strong>90–100 adult members + 15 children</strong> on 450 acres of woodland, pasture, and 17 residential and industrial buildings. No wages, no internal money: members get housing, food, healthcare, clothing, education budgets, ~$110/month personal allowance.</p>
+    <div class="cols c-photo-2">
+      <div class="photo-plate tall">
+        <img src="https://picsum.photos/seed/twin-oaks-virginia-residence-hall-farm-buildings-collage/720/520" alt="Twin Oaks Community buildings">
+        <span class="photo-tag">Photo · Twin Oaks residence halls + workshop</span>
+        <span class="photo-cap">Twin Oaks Community · 17 buildings on 450 acres · Louisa, VA</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="card tight">
+          <span class="tag">Mechanics</span>
+          <ul class="dense">
+            <li><strong>Labor credits:</strong> 1 hour = 1 credit, <em>all work valued equally</em> — childcare and CEO-style management priced the same as cleaning toilets.</li>
+            <li><strong>Quota:</strong> ~42 credits/week. Members fill out their own preference sheet weekly; managers assign work.</li>
+            <li><strong>Planner–Manager:</strong> 3 rotating Planners (3-year terms) + ~30 area Managers. Decisions challengeable by any member.</li>
+            <li><strong>Joining:</strong> 3-week visitor period → provisional membership → full membership vote.</li>
+            <li><strong>Income:</strong> hammocks (since 1968, sold to Pier 1 for decades), tofu (the FairShare brand), seed-growing (Southern Exposure Seed Exchange), book indexing, hosting conferences.</li>
+          </ul>
+        </div>
+        <div class="card dark tight">
+          <span class="tag">Why it's lasted 59 years</span>
+          <ul class="dense" style="color:#EDE2C9">
+            <li style="color:#EDE2C9"><strong style="color:#fff">No founder cult.</strong> Kat Kinkade left in 1974 to start East Wind; the community kept running. Power is structurally distributed.</li>
+            <li style="color:#EDE2C9"><strong style="color:#fff">Income diversification.</strong> 5+ revenue streams. When hammock demand cratered (Pier 1's 2020 bankruptcy), seeds and tofu carried.</li>
+            <li style="color:#EDE2C9"><strong style="color:#fff">Equal-pay labor.</strong> No status hierarchy = no faction over compensation — the issue that killed most 19th-century communes.</li>
+            <li style="color:#EDE2C9"><strong style="color:#fff">Owned land outright.</strong> No mortgage, no landlord, no eviction risk.</li>
+            <li style="color:#EDE2C9"><strong style="color:#fff">~100-person ceiling.</strong> Past it, decisions get gummy. Twin Oaks chose to <em>spawn sister communes</em> rather than scale itself.</li>
+            <li style="color:#EDE2C9"><strong style="color:#fff">Formal conflict process.</strong> Mediation, the "Process" group, expulsion as a real (rarely used) option.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cols c3" style="flex:none">
+      <div class="card tight">
+        <span class="tag">The spawned commune · Acorn (1993)</span>
+        <p style="font-size:11.5px;line-height:1.45"><a href="https://www.acorncommunity.org/">Acorn Community</a> · Mineral, VA · 7 miles from Twin Oaks. Founded by 8 Twin Oaks members who wanted a smaller, more agriculturally-focused commune. <strong>~30 adults</strong> on 72 acres. Full income-sharing. Runs <strong>Southern Exposure Seed Exchange</strong> (~$1M revenue) — heritage and organic seeds, distributed nationally. Demonstrates Twin Oaks' replication model.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">The second spawn · Cambia (2014)</span>
+        <p style="font-size:11.5px;line-height:1.45"><strong>Cambia</strong> · Louisa County, VA · founded by FEC veterans to test smaller-scale (~15 adult) income-sharing. Land donated by Twin Oaks. Focus on close-knit interpersonal practice and ecological building. Member of FEC's <strong>Community-in-Dialogue</strong> program until full federation status. Proof the model works at 1/6 of Twin Oaks' scale.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">The infrastructure · FEC (1976)</span>
+        <p style="font-size:11.5px;line-height:1.45"><strong><a href="https://www.thefec.org/">Federation of Egalitarian Communities</a></strong> · 8 full members + 7 in dialogue · ~250 adults total. Membership requires: <strong>holding land, labor and resources in common; providing for members' needs equally; nonviolent conflict resolution; ecological consciousness.</strong> Hosts <em>Communities Conference</em>, exchange program, magazine. The closest running thing to Kropotkin's delegate federation.</p>
+      </div>
+    </div>
+    <div class="cols c2" style="flex:none">
+      <div class="card gold tight">
+        <span class="tag" style="color:var(--gold)">PEACH · Preservation of Equity Accessible to Communities Health Fund (1994)</span>
+        <p style="font-size:11.5px;line-height:1.45">A pooled <strong>catastrophic-health insurance fund</strong> run by the FEC. Each member community contributes a per-member monthly assessment. Covers <strong>major medical events for all members across the network</strong> — surgery, cancer, mental-health hospitalization. Mutual aid against the US healthcare system's catastrophic-cost structure. Functions like a self-administered version of what most countries' state healthcare provides — built by the communes themselves, since the state didn't.</p>
+      </div>
+      <div class="card gold tight">
+        <span class="tag" style="color:var(--gold)">LEX · Labor Exchange</span>
+        <p style="font-size:11.5px;line-height:1.45">A <strong>labor-credit transfer system</strong> between FEC communities. A member from Twin Oaks can spend 3 weeks at East Wind (or vice versa); their hours work toward their <em>home</em> community's quota, and the host community gets the labor. Allows skill-sharing, cross-pollination, and personal travel without breaking the income-sharing model. <strong>Effectively a passport for commune members</strong> across the federation — a Kropotkin-style mutual-aid network rendered as bookkeeping.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · ECOVILLAGES — principles + more bullets ============ -->
+<section class="slide">
+  <div class="kicker"><span>Case 3 · Ecovillages &amp; GEN · <b style="color:var(--red)">commune-shaped at scale</b></span><span class="seg">10</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">GEN network</div>
+    <div class="lc-row"><span class="lc-label">Listed</span><span class="lc-val">6,000+</span></div>
+    <div class="lc-row"><span class="lc-label">Estimated</span><span class="lc-val">~10,000</span></div>
+    <div class="lc-row"><span class="lc-label">Regions</span><span class="lc-val">5</span></div>
+    <div class="lc-row"><span class="lc-label">UN status</span><span class="lc-val">ECOSOC</span></div>
+    <div class="lc-row"><span class="lc-label">Founded</span><span class="lc-val">1995</span></div>
+    <div class="lc-foot">at Findhorn, Scotland</div>
+  </div>
+  <div class="body">
+    <h2>Ecovillages — the largest contemporary commune wave</h2>
+    <p class="lede" style="margin-bottom:0"><strong>An ecovillage is an intentional community organized around ecological design.</strong> Most pool more than cohousing does, many less than Twin Oaks does. Umbrella body: the <a href="https://ecovillage.org/">Global Ecovillage Network</a>, founded at Findhorn in 1995. 5 regional networks. UN ECOSOC consultative status (2000). <strong>~10,000</strong> ecovillages worldwide; 6,000+ on the directory.</p>
+    <div class="card gold tight" style="flex:none">
+      <span class="tag" style="color:var(--gold)">GEN's four dimensions of sustainability — every member project addresses all four</span>
+      <div class="cols c4" style="gap:8px;margin-top:3px">
+        <div><strong>Social</strong> — governance, conflict resolution, education, communication, health, leadership.</div>
+        <div><strong>Cultural</strong> — shared rituals, art, worldview, traditions, identity, festivals.</div>
+        <div><strong>Ecological</strong> — regenerative agriculture, low-impact building, renewable energy, water, waste.</div>
+        <div><strong>Economic</strong> — community economy, right livelihood, local exchange, fair production.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/findhorn-foundation-scotland-ecovillage-houses-aerial/240/200" alt="Findhorn"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Findhorn Foundation</h3><span class="cr-yr">Findhorn, Scotland · 1962</span></div>
+          <ul>
+            <li>~<strong>400 residents</strong> across the Park (main site) and Cluny Hill (former hotel). Founded by Peter &amp; Eileen Caddy and Dorothy Maclean — initially a 3-person family trying to survive on social-welfare benefits in a caravan</li>
+            <li>First IC to win <strong>UN Habitat Best Practice</strong> designation (1998); CO₂ footprint <strong>half UK average</strong>, measured by Tinsley + George, 2006</li>
+            <li>Site of the <strong>1995 GEN founding convening</strong>; runs the longest-running ecovillage-design residential courses</li>
+            <li><strong>Gaia Education's</strong> curricular base; Ecovillage Design Education (EDE) trained in 50+ countries from here</li>
+            <li>Innovations: <strong>biodynamic farming on barren sand-dune land</strong>; the Findhorn Wind Park (3 turbines, net-positive electricity); the <em>Original Vision</em> Caddy memoir</li>
+          </ul>
+          <span class="cr-link"><a href="https://www.findhorn.org/">findhorn.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/damanhur-italy-piedmont-temples-of-humankind-underground/240/200" alt="Damanhur"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Damanhur Federation</h3><span class="cr-yr">Valchiusella, Piedmont, Italy · 1975</span></div>
+          <ul>
+            <li><strong>~600 members across 30+ "nucleo-communities"</strong> in the Valchiusella valley north of Turin. Each nucleo is 15–25 people; sends delegates to a federal assembly</li>
+            <li>Own <strong>constitution</strong>, <strong>currency (Credito)</strong>, schools (through age 14), university, hospital, theatre, courtroom</li>
+            <li>The <strong>Temples of Humankind</strong> — six halls dug underground <em>in secret, 1978–1992</em> — declared "Eighth Wonder" by Guinness; now a UNESCO heritage application</li>
+            <li>Founded by <strong>Oberto Airaudi</strong> ("Falco"); syncretic spiritual framework drawing on Egyptian, Celtic and Vedic threads</li>
+            <li>Documented in Karen Litfin's <em>Ecovillages</em> and in Massimo Introvigne's anthropology; <strong>most studied contemporary commune-federation in Europe</strong></li>
+          </ul>
+          <span class="cr-link"><a href="https://www.damanhur.org/">damanhur.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/dancing-rabbit-ecovillage-missouri-natural-building-prairie/240/200" alt="Dancing Rabbit"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Dancing Rabbit Ecovillage</h3><span class="cr-yr">Rutledge, Missouri · 1997</span></div>
+          <ul>
+            <li>~<strong>50 residents on 280 acres</strong> of restored prairie. Founded by Sandra Sweetlin, Tony Sirna, and ~9 others; <strong>working-class focus</strong></li>
+            <li><strong>Ecological covenants</strong> bind every member: no fossil-fuel vehicles, no coal-grid electricity, natural building materials only, organic agriculture only</li>
+            <li>CO₂ footprint <strong>~10% of US average</strong> — the lowest-documented sustained per-capita in any US commune</li>
+            <li>Hosts neighboring FEC commune <strong>Sandhill Farm</strong> (sorghum syrup) + sub-communes Skyhouse and Cob &amp; Aspen — a multi-commune cluster</li>
+            <li>Co-published <em>The Ecological Footprint of Dancing Rabbit Ecovillage</em> (2017, ULB/Brussels)</li>
+          </ul>
+          <span class="cr-link"><a href="https://www.dancingrabbit.org/">dancingrabbit.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/auroville-tamil-nadu-india-matrimandir-aerial-banyan/240/200" alt="Auroville"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Auroville</h3><span class="cr-yr">Tamil Nadu, India · 1968</span></div>
+          <ul>
+            <li><strong>~3,300 residents from ~60 countries on ~3,000 acres</strong> — the <em>largest single IC on Earth</em></li>
+            <li>Founded by <strong>The Mother</strong> (Mirra Alfassa), Sri Aurobindo's successor; inaugurated with soil from <strong>124 nations</strong> ritually mixed at the Banyan Tree</li>
+            <li><strong>UNESCO endorsement</strong> by the General Conference (1966); multiple UN General Assembly resolutions of support; Government of India Auroville Foundation Act (1988)</li>
+            <li>Economy: <strong>no internal wages</strong>; maintenance allowances; ~200 commercial units, 100+ farms; organic agriculture feeds ~50% of residents</li>
+            <li>Geographically organized around the <strong>Matrimandir</strong> meditation chamber at the geometric center — the world's largest free-standing dome of its kind</li>
+          </ul>
+          <span class="cr-link"><a href="https://auroville.org/">auroville.org</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="card dark tight" style="flex:none">
+      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Scale check.</strong> Add the FEC (~10 income-sharing communes), the FIC directory (~1,300 ICs), and GEN (~10,000 ecovillages globally) — the contemporary commune wave is <strong style="color:#fff">an order of magnitude larger</strong> than the 19th-century classical record. The story isn't "communes died." It's "communes professionalized."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · LAND TRUSTS — components per example ============ -->
+<section class="slide">
+  <div class="kicker"><span>Case 4 · CLTs &amp; the communes they host</span><span class="seg">11</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">CLT five-lens</div>
+    <div class="lc-row"><span class="lc-label">Property</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">2</span></div>
+    <div class="lc-row"><span class="lc-label">Govern.</span><span class="lc-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">1</span></div>
+    <div class="lc-row"><span class="lc-label">Labor</span><span class="lc-dots"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">0</span></div>
+    <div class="lc-row"><span class="lc-label">Member.</span><span class="lc-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">1</span></div>
+    <div class="lc-row"><span class="lc-label">Outside</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="lc-val">3</span></div>
+    <div class="lc-foot">tenure model · hosts communes</div>
+  </div>
+  <div class="body">
+    <h2>Land trusts — splitting the deed (and hosting communes)</h2>
+    <p class="lede" style="margin-bottom:0">Origin: <strong>New Communities Inc.</strong>, Albany, Georgia, <strong>1969</strong> — Robert Swann, Slater King and Black farmers locked out of land after civil-rights organizing. The CLT is a tenure model — <strong>the trust owns the land forever, you own the building and hold a 99-year ground lease, resale is capped.</strong> Subsidy captured once, recycled in perpetuity.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/ecovillage-ithaca-cohousing-rural-new-york/240/180" alt="EcoVillage at Ithaca"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>EcoVillage at Ithaca</h3><span class="cr-yr">Ithaca, NY · 1991</span></div>
+          <ul>
+            <li>~<strong>225 residents across 3 cohousing neighborhoods</strong> (FROG, SONG, TREE) on a 175-acre CLT</li>
+            <li>10-acre organic CSA farm; berry farm; passive-solar housing; ~70% energy reduction vs US average</li>
+            <li>Founded by Liz Walker — pioneering US ecovillage, GEN-affiliated, FIC directory</li>
+          </ul>
+          <span class="cr-link"><a href="https://ecovillageithaca.org/">ecovillageithaca.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/earthaven-ecovillage-asheville-north-carolina-forest/240/180" alt="Earthaven Ecovillage"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Earthaven Ecovillage</h3><span class="cr-yr">Black Mountain, NC · 1994</span></div>
+          <ul>
+            <li>~<strong>70 residents on 329 acres</strong>; off-grid, permaculture-designed</li>
+            <li>Members hold <strong>long-term leases on common land</strong> held by Earthaven CLT; share infrastructure, separate finances</li>
+            <li>Worker co-ops within: Useful Plants Nursery, Forestry Coop, Imani Group construction</li>
+          </ul>
+          <span class="cr-link"><a href="https://www.earthaven.org/">earthaven.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/sirius-community-massachusetts-spiritual-ecovillage/240/180" alt="Sirius Community"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Sirius Community</h3><span class="cr-yr">Shutesbury, MA · 1978</span></div>
+          <ul>
+            <li>~<strong>30 residents on 90 acres</strong>; spiritual ecovillage modeled on Findhorn</li>
+            <li>Members hold leases on land held in CLT; common house, organic farm, education center</li>
+            <li>Founded by ex-Findhorn members; runs ecovillage-design courses</li>
+          </ul>
+          <span class="cr-link"><a href="https://www.siriuscommunity.org/">siriuscommunity.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/new-communities-inc-georgia-black-farmers-land-trust/240/180" alt="New Communities Inc."></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>New Communities Inc. · the original CLT</h3><span class="cr-yr">Albany, GA · 1969 / refounded 2011</span></div>
+          <ul>
+            <li>Founded 1969 by Robert Swann, Slater King, Charles Sherrod — Black farmers locked out of land after civil-rights organizing</li>
+            <li>Lost to USDA discrimination by 1985; <strong>refounded 2011 on 1,638 acres</strong> after the Pigford class-action settlement</li>
+            <li>Now the <strong>largest Black-owned farm in the US</strong></li>
+          </ul>
+          <span class="cr-link"><a href="https://www.newcommunitiesinc.com/">newcommunitiesinc.com</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">The transferable idea.</strong> The CLT proves you can <em>unbundle</em> ownership — separate what should appreciate privately (your labor on the building) from what should never be speculated on (the land). Proudhon's "possession not property" written as an enforceable deed — and the legal vehicle that holds half the contemporary ecovillage movement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 · ITALIAN COMMUNES — per-example components ============ -->
+<section class="slide">
+  <div class="kicker"><span>Case 5 · Italian communes · <b style="color:var(--red)">three contemporary cases</b></span><span class="seg">12</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">Italian IC scene</div>
+    <div class="lc-row"><span class="lc-label">Listed ICs</span><span class="lc-val">~140</span></div>
+    <div class="lc-row"><span class="lc-label">Communes</span><span class="lc-val">~25</span></div>
+    <div class="lc-row"><span class="lc-label">Regions</span><span class="lc-val">Tus / Pied / Lig</span></div>
+    <div class="lc-row"><span class="lc-label">Network</span><span class="lc-val">RIVE / GEN-EU</span></div>
+    <div class="lc-foot">tracked via retecomuni.it</div>
+  </div>
+  <div class="body">
+    <h2>Italian communes — where the practice actually lives</h2>
+    <p class="lede" style="margin-bottom:0">Italy has a quieter but deeper commune tradition than most Anglophone audiences realise — concentrated in Tuscany, Piedmont and Liguria, not in famously cooperative Emilia-Romagna (which is co-ops, not communes). The umbrella body is <strong>RIVE</strong> (Rete Italiana Villaggi Ecologici, GEN-Europe member). Three of the most documented cases:</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/nomadelfia-grosseto-tuscany-italian-commune-village/240/200" alt="Nomadelfia"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Nomadelfia</h3><span class="cr-yr">Grosseto, Tuscany · 1948</span></div>
+          <ul>
+            <li>~<strong>270 members in 11 group-family households</strong> on 400 hectares</li>
+            <li><strong>Total income pooling</strong>; no money inside the commune; founder Don Zeno Saltini, a Catholic priest</li>
+            <li>Children raised by "mother-figures" rotating across families — no exclusive nuclear unit</li>
+            <li>Recognised by the Italian state as <strong>"un popolo"</strong> (a people) with its own constitution since 1986</li>
+            <li>Self-supporting via farming, dairy, mechanical workshop, ceramics</li>
+          </ul>
+          <span class="cr-link"><a href="https://www.nomadelfia.it/">nomadelfia.it</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/damanhur-italy-piedmont-spiritual-commune-temple/240/200" alt="Damanhur"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Damanhur</h3><span class="cr-yr">Valchiusella, Piedmont · 1975</span></div>
+          <ul>
+            <li><strong>~600 members across 30+ "nucleo-communities"</strong> in the Valchiusella valley</li>
+            <li>Federated structure: each nucleo (15–20 people) is autonomous; sends delegates to a federal assembly</li>
+            <li>Own <strong>constitution</strong>, <strong>currency (Credito)</strong>, schools through age 14, university, hospital, theatre</li>
+            <li>The <strong>Temples of Humankind</strong> — six halls dug underground in secret 1978–1992; "eighth wonder" per Guinness</li>
+            <li>Most documented contemporary commune-federation in Europe</li>
+          </ul>
+          <span class="cr-link"><a href="https://www.damanhur.org/">damanhur.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/torri-superiore-liguria-medieval-village-ecovillage/240/200" alt="Torri Superiore"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Torri Superiore</h3><span class="cr-yr">Ventimiglia, Liguria · 1989</span></div>
+          <ul>
+            <li>~<strong>25 residents</strong> living inside a restored 13th-century medieval village</li>
+            <li>Ecovillage + cohousing hybrid: common kitchen, common house, separate household finances</li>
+            <li><strong>GEN-Europe founding member</strong>; runs Mediterranean ecovillage-design courses</li>
+            <li>20-year restoration project; runs a hostel and conference venue to fund operations</li>
+          </ul>
+          <span class="cr-link"><a href="https://www.torri-superiore.org/">torri-superiore.org</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="card dark tight" style="flex:none">
+      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Why these three together.</strong> Nomadelfia is the religious/total-income end; Damanhur is the federated/syncretic middle; Torri Superiore is the secular/ecological/light end. All three are running today; all three have outlived their founders or are mid-succession. Italian directory: <a href="https://www.retecomuni.it/" style="color:#fff">retecomuni.it</a> · <a href="https://gen-europe.org/" style="color:#fff">gen-europe.org</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW · ASIAN COMMUNES ============ -->
+<section class="slide">
+  <div class="kicker"><span>Case 6 · Asian communes · <b style="color:var(--red)">Japan · India · Sri Lanka</b></span><span class="seg">00</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">Asian IC scene</div>
+    <div class="lc-row"><span class="lc-label">Yamagishi</span><span class="lc-val">~5,000</span></div>
+    <div class="lc-row"><span class="lc-label">Auroville</span><span class="lc-val">~3,300</span></div>
+    <div class="lc-row"><span class="lc-label">Konohana</span><span class="lc-val">~100</span></div>
+    <div class="lc-row"><span class="lc-label">Sadhana</span><span class="lc-val">~50 + vols</span></div>
+    <div class="lc-row"><span class="lc-label">Networks</span><span class="lc-val">GENOA · GEN</span></div>
+    <div class="lc-foot">non-Western lineages</div>
+  </div>
+  <div class="body">
+    <h2>Asian communes — outside the Western lineage</h2>
+    <p class="lede" style="margin-bottom:0">The contemporary commune wave is not Euro-American. Japan, India, Sri Lanka and increasingly Korea host long-running communes — some secular and agricultural, some spiritual, some grown out of indigenous traditions. Network body: <strong>GENOA</strong> (GEN Oceania &amp; Asia), founded 2002.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/yamagishi-toyosato-japan-rural-commune-farm/240/200" alt="Yamagishi Toyosato"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Yamagishi Toyosato</h3><span class="cr-yr">Mie Prefecture, Japan · 1953</span></div>
+          <ul>
+            <li>~<strong>600 residents at the Toyosato base</strong>; ~5,000 across the <strong>Yamagishi Association</strong> (Japan, Korea, Brazil, Switzerland, Australia, Thailand)</li>
+            <li>Founded by <strong>Miyozo Yamagishi</strong> on a philosophical practice (<em>Yamagishism</em>) — non-religious, post-property, post-anger</li>
+            <li><strong>Full income-sharing · common purse · communal childcare</strong> · members give all property on joining</li>
+            <li>Economy: organic eggs (Yamagishi brand sold across Japan), dairy, vegetables, fertilizers — one of Japan's largest organic-egg producers</li>
+            <li>Mandatory week-long <strong>Tokkoh ("Specialty Course")</strong> for prospective members — a structured ego-dissolution intensive</li>
+            <li><strong>72 years running</strong> — Japan's largest secular commune; one of the oldest in Asia</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-legend">strongest filter of the four</span>
+          </div>
+          <span class="cr-link"><a href="https://yamagishism.com/">yamagishism.com</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/auroville-tamil-nadu-india-matrimandir-universal-township/240/200" alt="Auroville"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Auroville</h3><span class="cr-yr">Tamil Nadu, India · 1968</span></div>
+          <ul>
+            <li>~<strong>3,300 residents from ~60 countries</strong> on ~3,000 acres — <em>the largest single IC on Earth</em></li>
+            <li>Founded by <strong>The Mother</strong> (Mirra Alfassa) as a "universal township"; inaugurated with soil from 124 nations</li>
+            <li><strong>UNESCO endorsement (1966)</strong> by the General Conference; multiple UN resolutions of support</li>
+            <li>Economy: no internal wages, "maintenance" allowances; ~200 small businesses, 100+ commercial units, organic farms feed ~50% of residents</li>
+            <li>Geographically organized around the <strong>Matrimandir</strong> — a meditation chamber at the geometric center</li>
+            <li><strong>Trust-based economy:</strong> resources flow by need, contribution required but not commodified</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-legend">largest IC on Earth</span>
+          </div>
+          <span class="cr-link"><a href="https://auroville.org/">auroville.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/konohana-family-mount-fuji-japan-ecovillage-organic/240/200" alt="Konohana Family"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Konohana Family</h3><span class="cr-yr">Mt. Fuji, Shizuoka, Japan · 1994</span></div>
+          <ul>
+            <li>~<strong>100 members</strong> at the base of Mt. Fuji; founded by <strong>Isadon</strong> (Yoichi Furusawa) and 12 founding adults</li>
+            <li><strong>Full income-sharing · common purse</strong>; everyone's money goes to a single account</li>
+            <li>Operates a working <strong>organic farm</strong>, on-site kindergarten, music ensemble, healing center</li>
+            <li>Distinctive practice: <strong>daily morning meeting</strong> for emotional and operational check-in; weekly "Otonano-katari" (adults' dialogue) for group conflict resolution</li>
+            <li>~30 visitors at any given time; <strong>welcomes prospective members</strong> via structured stay; ~30,000 visitors since founding</li>
+            <li>GENOA member; documented in Karen Litfin's <em>Ecovillages</em> (2014)</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-legend">small &amp; dense, like Cambia</span>
+          </div>
+          <span class="cr-link"><a href="https://konohana-family.org/">konohana-family.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/sadhana-forest-auroville-tamil-nadu-reforestation-community/240/200" alt="Sadhana Forest"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Sadhana Forest</h3><span class="cr-yr">Auroville, Tamil Nadu, India · 2003</span></div>
+          <ul>
+            <li>~<strong>30–50 long-term residents + ~30 volunteers</strong> at any time on 80 acres adjacent to Auroville</li>
+            <li>Founded by <strong>Aviram &amp; Yorit Rozin</strong>; mission: <strong>reforestation of indigenous tropical dry evergreen forest</strong> on degraded land</li>
+            <li><strong>Vegan, no internal money, full pooling of resources</strong>; volunteer-based but with stable resident core</li>
+            <li>Replicated into <strong>Haiti (2010)</strong> and <strong>Kenya (2014)</strong> — the same model adapted for local ecology</li>
+            <li><strong>~120,000 trees planted</strong>; one of the most studied small-scale reforestation IC models</li>
+            <li>Open to drop-in volunteers; explicit anarchist-vegan-ecological framing</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">1</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-legend">light filter, deep purpose</span>
+          </div>
+          <span class="cr-link"><a href="https://sadhanaforest.org/">sadhanaforest.org</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="card dark tight" style="flex:none">
+      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Why this slide matters.</strong> The commune model is not a Western export. <strong style="color:#fff">Yamagishi (1953)</strong> predates the FEC by 23 years. <strong style="color:#fff">Auroville</strong> is the largest single IC on Earth. The Asian commune tradition has its own genealogy — Yamagishism, Sri Aurobindo, satyagraha, Soto Zen, Sarvodaya — and its own scale records. <strong style="color:#fff">Network bodies:</strong> <a href="https://genoa.ecovillage.org/" style="color:#fff">GENOA</a> · <a href="https://www.ic.org/directory/?country=Japan" style="color:#fff">FIC Japan</a> · <a href="https://www.ic.org/directory/?country=India" style="color:#fff">FIC India</a> · <a href="https://www.sarvodaya.org/" style="color:#fff">Sarvodaya Shramadana</a> (Sri Lanka, 1958 — village-development movement at ~15,000 villages, commune-shaped at the local cell).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 · NEW · NEW YORK COMMUNES ============ -->
+<section class="slide">
+  <div class="kicker"><span>Case 6 · New York State communes · <b style="color:var(--red)">within reach of this room</b></span><span class="seg">13</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">NY commune scene</div>
+    <div class="lc-row"><span class="lc-label">Bruderhof</span><span class="lc-val">~3,000</span></div>
+    <div class="lc-row"><span class="lc-label">Camphill</span><span class="lc-val">~250</span></div>
+    <div class="lc-row"><span class="lc-label">Ganas</span><span class="lc-val">~80</span></div>
+    <div class="lc-row"><span class="lc-label">Catholic Wkr.</span><span class="lc-val">~10 houses</span></div>
+    <div class="lc-row"><span class="lc-label">Founded</span><span class="lc-val">1933–1991</span></div>
+    <div class="lc-foot">all running today</div>
+  </div>
+  <div class="body">
+    <h2>You don't have to leave the state</h2>
+    <p class="lede" style="margin-bottom:0">Four real, contemporary communes in New York State — three within 2 hours of Greenpoint. Different theologies, different scales, different lens scores. All operating today.</p>
+    <div class="ny-map-wrap">
+      <svg class="ny-map" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid meet">
+        <!-- NY state outline (stylized) -->
+        <path d="M 60 215 L 60 165 L 75 135 Q 90 120 115 110 Q 145 100 180 92 Q 230 82 285 72 Q 330 67 365 65 L 388 80 L 402 110 L 412 145 L 420 185 L 426 220 L 432 250 L 440 278 L 460 295 L 478 305 L 486 313 L 478 318 L 460 318 Q 380 308 280 296 Q 180 282 105 250 Q 75 235 60 222 Z" fill="#E4DAC2" stroke="#211E1A" stroke-width="1.5"/>
+        <!-- Long Island -->
+        <path d="M 488 314 Q 530 318 590 322 L 590 330 Q 540 327 488 322 Z" fill="#E4DAC2" stroke="#211E1A" stroke-width="1.5"/>
+        <!-- Hudson River -->
+        <path d="M 405 130 Q 418 200 460 290" stroke="#5E574A" fill="none" stroke-width="1" stroke-dasharray="3,2" opacity=".6"/>
+        <text x="430" y="265" font-family="IBM Plex Mono" font-size="8" letter-spacing="1" fill="#5E574A" font-style="italic" opacity=".7">Hudson R.</text>
+        <!-- Regional labels -->
+        <text x="120" y="200" font-family="IBM Plex Mono" font-size="9" letter-spacing="2" fill="#5E574A" opacity=".55">WESTERN NY</text>
+        <text x="220" y="130" font-family="IBM Plex Mono" font-size="9" letter-spacing="2" fill="#5E574A" opacity=".55">FINGER LAKES</text>
+        <text x="305" y="105" font-family="IBM Plex Mono" font-size="9" letter-spacing="2" fill="#5E574A" opacity=".55">ADIRONDACKS</text>
+        <text x="370" y="175" font-family="IBM Plex Mono" font-size="9" letter-spacing="2" fill="#5E574A" opacity=".55">CATSKILLS</text>
+        <text x="500" y="338" font-family="IBM Plex Mono" font-size="8" letter-spacing="1.5" fill="#5E574A" opacity=".55">LONG ISLAND</text>
+        <!-- Greenpoint marker (★) -->
+        <circle cx="493" cy="307" r="3.5" fill="#A9802F" stroke="#211E1A" stroke-width="1"/>
+        <text x="525" y="305" font-family="IBM Plex Mono" font-size="9" fill="#A9802F" font-weight="600">★ tonight</text>
+        <line x1="496" y1="307" x2="522" y2="304" stroke="#A9802F" stroke-width=".8"/>
+        <!-- Pin 1: Ganas (Staten Island) -->
+        <circle cx="485" cy="316" r="11" fill="#BC3826" stroke="#211E1A" stroke-width="1.5"/>
+        <text x="485" y="320" text-anchor="middle" font-family="Fraunces" font-size="12" font-weight="600" fill="#fff">1</text>
+        <!-- Pin 2: Bruderhof (Rifton, Ulster Co) -->
+        <circle cx="412" cy="240" r="11" fill="#BC3826" stroke="#211E1A" stroke-width="1.5"/>
+        <text x="412" y="244" text-anchor="middle" font-family="Fraunces" font-size="12" font-weight="600" fill="#fff">2</text>
+        <!-- Pin 3: Camphill (Copake, Columbia Co) -->
+        <circle cx="435" cy="215" r="11" fill="#BC3826" stroke="#211E1A" stroke-width="1.5"/>
+        <text x="435" y="219" text-anchor="middle" font-family="Fraunces" font-size="12" font-weight="600" fill="#fff">3</text>
+        <!-- Pin 4: Catholic Worker (Manhattan LES) -->
+        <circle cx="488" cy="298" r="11" fill="#BC3826" stroke="#211E1A" stroke-width="1.5"/>
+        <text x="488" y="302" text-anchor="middle" font-family="Fraunces" font-size="12" font-weight="600" fill="#fff">4</text>
+      </svg>
+      <div class="ny-legend">
+        <div class="leg-item">
+          <span class="leg-num">1</span>
+          <div class="leg-body">
+            <span class="leg-name">Ganas Community</span>
+            <span class="leg-meta">Tompkinsville, Staten Island · 1979 · ~80</span>
+          </div>
+        </div>
+        <div class="leg-item">
+          <span class="leg-num">2</span>
+          <div class="leg-body">
+            <span class="leg-name">Bruderhof</span>
+            <span class="leg-meta">Rifton / Ulster Park, Ulster Co. · 1954 · ~3,000 across NY</span>
+          </div>
+        </div>
+        <div class="leg-item">
+          <span class="leg-num">3</span>
+          <div class="leg-body">
+            <span class="leg-name">Camphill Village Copake</span>
+            <span class="leg-meta">Copake, Columbia Co. · 1961 · ~250</span>
+          </div>
+        </div>
+        <div class="leg-item">
+          <span class="leg-num">4</span>
+          <div class="leg-body">
+            <span class="leg-name">Catholic Worker houses</span>
+            <span class="leg-meta">Lower East Side, Manhattan · 1933 · ~10 houses</span>
+          </div>
+        </div>
+        <div class="leg-item" style="margin-top:2px;border-top:1px dashed var(--line);padding-top:6px">
+          <span class="leg-num" style="background:var(--gold);color:#fff">★</span>
+          <div class="leg-body">
+            <span class="leg-name">The Convent · Greenpoint</span>
+            <span class="leg-meta">All within ~3 hours by train.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/ganas-community-staten-island-new-york-urban-commune/240/200" alt="Ganas Community"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Ganas Community</h3><span class="cr-yr">Staten Island, NYC · 1979</span></div>
+          <ul>
+            <li>~<strong>80 members across 8 adjacent buildings</strong> in Tompkinsville, Staten Island</li>
+            <li>Founded by Mildred Gordon and Susan Grobman — secular, NYC-urban, mixed-income</li>
+            <li>Inner ~30 are full income-sharing; outer ring pays room/board; tiered membership</li>
+            <li>Runs <strong>used-furniture / thrift retail businesses</strong> on Bay Street as community income</li>
+            <li>Distinctive practice: <strong>daily "Feedback" group communication sessions</strong> — structured emotional honesty</li>
+            <li><strong>46 years running</strong> in NYC's most expensive housing market</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">1</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-legend">5-lens score · 0–3 scale</span>
+          </div>
+          <span class="cr-link"><a href="https://www.ganas.org/">ganas.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/bruderhof-rifton-new-york-christian-commune-community/240/200" alt="Bruderhof"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Bruderhof communities in NY State</h3><span class="cr-yr">Rifton, Ulster Park, Chester, Mount Tremper · since 1954</span></div>
+          <ul>
+            <li><strong>~3,000 members across 4–5 NY communities</strong> — Woodcrest (Rifton, the largest), Maple Ridge (Ulster Park), Bellvale (Chester), Fox Hill, Mount Academy</li>
+            <li>Christian Anabaptist, founded in Germany 1920 by Eberhard Arnold; arrived in NY 1954</li>
+            <li><strong>Full income-sharing · common purse · no private property</strong>; members work in community businesses</li>
+            <li><strong>Community Playthings</strong> (wooden children's furniture) and <strong>Rifton Equipment</strong> (medical equipment) — manufacturing operations that fund the whole network</li>
+            <li>~30 communities worldwide; NY is the largest concentration outside Germany</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-legend">strictest of the four</span>
+          </div>
+          <span class="cr-link"><a href="https://www.bruderhof.com/">bruderhof.com</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/camphill-village-copake-new-york-inclusive-community/240/200" alt="Camphill Village Copake"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Camphill Village Copake</h3><span class="cr-yr">Copake, NY · 1961</span></div>
+          <ul>
+            <li>~<strong>250 residents on 615 acres</strong> in Columbia County — <strong>adults with developmental disabilities living as equals with co-workers</strong></li>
+            <li>Modeled on Karl König's Camphill Movement (Scotland, 1939) and Rudolf Steiner's anthroposophy</li>
+            <li><strong>Income-sharing common purse</strong>; members live in extended-family households of 10–20</li>
+            <li>Biodynamic farm, weaving studio, woodshop, bakery, candle workshop — productive economy run by mixed-ability teams</li>
+            <li>~10 Camphill communities in the US; this is the largest. Sister sites in Hudson, Kimberton (PA), Soltane (PA)</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-legend">state-engaged via disability services</span>
+          </div>
+          <span class="cr-link"><a href="https://camphillvillage.org/">camphillvillage.org</a></span>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="cr-photo"><img src="https://picsum.photos/seed/catholic-worker-house-new-york-dorothy-day-east-village/240/200" alt="Catholic Worker"></div>
+        <div class="cr-body">
+          <div class="cr-head"><h3>Catholic Worker houses (NYC)</h3><span class="cr-yr">Manhattan · 1933 / still operating</span></div>
+          <ul>
+            <li>Founded 1933 by <strong>Dorothy Day and Peter Maurin</strong>; the first hospitality house at 36 East 1st Street</li>
+            <li>NYC houses today: <strong>St. Joseph House</strong> (E 1st St) and <strong>Maryhouse</strong> (E 3rd St) — Manhattan's Lower East Side</li>
+            <li>Anarchist-Catholic commune model: <strong>workers live with the poor</strong> they serve, share meals, share rooms, share work</li>
+            <li>No salaries; no founder hierarchy; the <em>Catholic Worker</em> newspaper (1¢ since 1933) still published from Maryhouse</li>
+            <li><strong>~240+ houses worldwide</strong> across 92 years — among the longest-running secular-by-practice commune networks in the West</li>
+          </ul>
+          <div class="cr-lens">
+            <span class="cl-item"><span class="cl-lbl">Prop</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Gov</span><span class="cl-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">1</span></span>
+            <span class="cl-item"><span class="cl-lbl">Lab</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">2</span></span>
+            <span class="cl-item"><span class="cl-lbl">Mem</span><span class="cl-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="cl-val">1</span></span>
+            <span class="cl-item"><span class="cl-lbl">Out</span><span class="cl-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="cl-val">3</span></span>
+            <span class="cl-legend">anarchic, deeply integrated</span>
+          </div>
+          <span class="cr-link"><a href="https://catholicworker.org/">catholicworker.org</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="card dark tight" style="flex:none">
+      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Local reality check.</strong> Communes don't only happen in Virginia or Tennessee. NY State has a religious Christian commune of <strong style="color:#fff">3,000</strong>, an urban secular commune of <strong style="color:#fff">80</strong>, an inclusive community of <strong style="color:#fff">250</strong>, and a 92-year-old hospitality-house network — running today, within reach. <strong style="color:#fff">Visit one. It's a train ride.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 · MONDRAGÓN 1 · history + ten principles ============ -->
+<section class="slide">
+  <div class="kicker"><span>Closing case · Mondragón 1 of 3 · <b style="color:var(--gold)">worker-cooperative federation (NOT a commune)</b></span><span class="seg">14</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">Mondragón today</div>
+    <div class="lc-row"><span class="lc-label">Co-ops</span><span class="lc-val">81</span></div>
+    <div class="lc-row"><span class="lc-label">Workers</span><span class="lc-val">~70,000</span></div>
+    <div class="lc-row"><span class="lc-label">Revenue '24</span><span class="lc-val">€11.2B</span></div>
+    <div class="lc-row"><span class="lc-label">Founded</span><span class="lc-val">1956</span></div>
+    <div class="lc-row"><span class="lc-label">Location</span><span class="lc-val">Basque Cty</span></div>
+    <div class="lc-foot">largest worker-coop on Earth</div>
+  </div>
+  <div class="body">
+    <h2>Mondragón — history and the ten principles</h2>
+    <p class="lede" style="margin-bottom:0"><strong>Mondragón is a worker-cooperative federation, not a commune.</strong> No shared residence, no pooled household income, no common purse. We close on it because its <em>institutional</em> machinery is the most fully-developed durability toolkit in the cooperative tradition — and most of those mechanisms (the federation, the bank, the wage ratio, the education flywheel) are <strong>borrowable</strong> into a commune.</p>
+    <div class="cols c-photo-2">
+      <div class="card tight">
+        <span class="tag">The founder &amp; the arc</span>
+        <ul class="dense">
+          <li><strong>1941</strong> · Father <strong>José María Arizmendiarrieta</strong>, a Basque priest who survived a Franco prison sentence, posted to Mondragón (Arrasate) — a poor town devastated by the Spanish Civil War.</li>
+          <li><strong>1943</strong> · Founds the <strong>Escuela Politécnica Profesional</strong> — a technical school open to working-class kids barred from elite universities.</li>
+          <li><strong>1956</strong> · Five of his graduates start <strong>Talleres Ulgor</strong> (later Fagor) — manufacturing paraffin heaters. The first cooperative.</li>
+          <li><strong>1959</strong> · They found <strong>Caja Laboral Popular</strong> — a cooperative bank to finance new co-ops with members' savings.</li>
+          <li><strong>1969</strong> · Eroski — consumer-and-worker cooperative supermarket — founded. Now Spain's third-largest grocery chain.</li>
+          <li><strong>1976</strong> · Arizmendiarrieta dies. The federation continues without him.</li>
+          <li><strong>1997</strong> · Mondragón University founded (re-organized from Arizmendi's school).</li>
+          <li><strong>2024</strong> · 81 co-ops, ~70,000 workers, €11.2B revenue. Largest worker-cooperative federation on Earth.</li>
+        </ul>
+      </div>
+      <div class="photo-plate tall">
+        <img src="https://picsum.photos/seed/mondragon-arrasate-basque-country-spain-cooperative-headquarters/720/520" alt="Mondragón, Basque Country">
+        <span class="photo-tag">Photo · Arrasate-Mondragón, Spain</span>
+        <span class="photo-cap">Mondragón Corporation HQ · Basque Country</span>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <span class="tag" style="color:#D9C77E">The ten cooperative principles · adopted by the federation 1987 · still operative</span>
+      <div class="principles" style="margin-top:5px">
+        <div class="pr"><span class="pn">1</span><h3>Open admission</h3><p>No discrimination by ideology, religion, gender, ethnicity.</p></div>
+        <div class="pr"><span class="pn">2</span><h3>Democratic organization</h3><p>One member, one vote. The General Assembly is sovereign.</p></div>
+        <div class="pr"><span class="pn">3</span><h3>Sovereignty of labor</h3><p>Labor — not capital — is the source of value.</p></div>
+        <div class="pr"><span class="pn">4</span><h3>Capital subordinate</h3><p>Capital is a tool that serves labor. It earns a return; it does not rule.</p></div>
+        <div class="pr"><span class="pn">5</span><h3>Participatory management</h3><p>Workers elect leadership; bottom-up decision-making.</p></div>
+        <div class="pr"><span class="pn">6</span><h3>Wage solidarity</h3><p>Compressed ratios within the firm and across the federation.</p></div>
+        <div class="pr"><span class="pn">7</span><h3>Inter-cooperation</h3><p>Profit sharing across co-ops; mutual rescue when one falters.</p></div>
+        <div class="pr"><span class="pn">8</span><h3>Social transformation</h3><p>The co-op exists to change Basque society, not just to profit.</p></div>
+        <div class="pr"><span class="pn">9</span><h3>Universal nature</h3><p>Solidarity with all who work for economic democracy.</p></div>
+        <div class="pr"><span class="pn">10</span><h3>Education</h3><p>Continuous worker education is the flywheel of the model.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="srcs"><b>Sources · this slide</b>&nbsp; <a href="https://www.mondragon-corporation.com/">mondragon-corporation.com</a> · William Foote &amp; Kathleen King Whyte, <em>Making Mondragón</em> (Cornell ILR Press, 1988) · Race Mathews, <em>Jobs of Our Own</em> (1999) · Joel Magnuson on the ten principles · Arizmendi Cooperative Association archive.</div>
+</section>
+
+<!-- ============ 15 · MONDRAGÓN 2 · the machinery ============ -->
+<section class="slide">
+  <div class="kicker"><span>Closing case · Mondragón 2 of 3 · the machinery</span><span class="seg">15</span></div>
+  <div class="lens-corner">
+    <div class="lc-head">Five-lens score</div>
+    <div class="lc-row"><span class="lc-label">Property</span><span class="lc-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">1</span></div>
+    <div class="lc-row"><span class="lc-label">Govern.</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">2</span></div>
+    <div class="lc-row"><span class="lc-label">Labor</span><span class="lc-dots"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">1</span></div>
+    <div class="lc-row"><span class="lc-label">Member.</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d"></span></span><span class="lc-val">2</span></div>
+    <div class="lc-row"><span class="lc-label">Outside</span><span class="lc-dots"><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span></span><span class="lc-val">3</span></div>
+    <div class="lc-foot">cooperative federation</div>
+  </div>
+  <div class="body">
+    <h2>What actually holds it together</h2>
+    <p class="lede" style="margin-bottom:0">Six institutional pieces — each a concrete answer to a problem that wrecks most commune-or-coop experiments. Built deliberately, one at a time, over six decades.</p>
+    <div class="cols c3" style="grid-template-rows:1fr 1fr">
+      <div class="card tight">
+        <span class="tag">Engine · finance</span>
+        <h3>Caja Laboral / Laboral Kutxa</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Cooperative bank, founded 1959. ~€26B in assets today.</p>
+        <ul class="dense" style="margin-top:3px">
+          <li><strong>How it helps:</strong> a worker can borrow against the system without outside collateral — the bank trusts members because it <em>is</em> members.</li>
+          <li><strong>How it works:</strong> savings deposited by 80,000+ Basques get recycled into <em>new co-ops</em>; the <strong>Empresarial</strong> division incubates firms.</li>
+          <li><strong>Why it lasts:</strong> growth is financed from inside → never beholden to outside shareholders who'd demand layoffs.</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <span class="tag">Solidarity · mutual aid</span>
+        <h3>Inter-cooperation pool</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Co-ops contribute a slice of profit to a federation-wide fund.</p>
+        <ul class="dense" style="margin-top:3px">
+          <li><strong>How it helps:</strong> when your co-op fails, you don't lose your livelihood — you get relocated inside the federation.</li>
+          <li><strong>How it works:</strong> standing pool drawn on by Mondragón's central council when a member co-op is in crisis.</li>
+          <li><strong>Proof:</strong> <strong>Fagor 2013</strong> — €859M bankruptcy; <strong>1,710 of 1,800 workers</strong> placed inside the federation. No mass unemployment event.</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <span class="tag">Restraint · pay</span>
+        <h3>The wage ratio</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Top pay capped at ~<strong>6×</strong> the lowest within any co-op; voted by members.</p>
+        <ul class="dense" style="margin-top:3px">
+          <li><strong>How it helps:</strong> no one is paid in a different reality from anyone else; a manager's kid and a line-worker's kid go to the same school.</li>
+          <li><strong>How it works:</strong> the General Assembly votes the ratio annually; raising the cap requires a member supermajority.</li>
+          <li><strong>Compare:</strong> S&amp;P 500 average <strong>300×+</strong>; recent peaks above 600×. Mondragón ratios average ~5×, some ~3×.</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <span class="tag">Flywheel · talent</span>
+        <h3>Mondragón University &amp; Otalora</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">University founded 1997. Otalora training centre runs the leadership program. ~4,000 students.</p>
+        <ul class="dense" style="margin-top:3px">
+          <li><strong>How it helps:</strong> working-class Basques get engineering / management degrees without taking on lifetime student debt.</li>
+          <li><strong>How it works:</strong> tuition subsidized by the federation; some students work in member co-ops during studies.</li>
+          <li><strong>Why it lasts:</strong> every cohort enters the workforce already <em>cooperatively literate</em> — continuity is a curriculum, not a creed.</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <span class="tag">Safety net · welfare</span>
+        <h3>Lagun Aro</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">In-house social security &amp; pension entity. ~30,000 active contributors.</p>
+        <ul class="dense" style="margin-top:3px">
+          <li><strong>How it helps:</strong> healthcare, disability, unemployment, pensions — delivered by the federation, not the Spanish state.</li>
+          <li><strong>How it works:</strong> mandatory monthly contribution from every member co-op + Lagun Aro pays benefits directly.</li>
+          <li><strong>Why it was built:</strong> Spanish law classified co-op members as self-employed and locked them out of state social security. Lagun Aro paid in full through 2008 + 2013 crises.</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <span class="tag">Scale rule · subsidiarity</span>
+        <h3>Split at ~500 workers</h3>
+        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Co-ops divide before reaching a few hundred members.</p>
+        <ul class="dense" style="margin-top:3px">
+          <li><strong>How it helps:</strong> every worker can speak in their own General Assembly and recognize every face.</li>
+          <li><strong>How it works:</strong> when a co-op crosses ~300–500, a new co-op is spun out — same model, separate governance.</li>
+          <li><strong>Why it lasts:</strong> past that scale, bureaucracy crowds out solidarity; the Assembly becomes a spectator sport. <em>Replication beats growth</em>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card gold tight" style="flex:none">
+      <span class="tag" style="color:var(--gold)">What every one of these mechanisms borrows into commune design</span>
+      <p style="font-size:12.5px;line-height:1.5"><strong>Build the bank.</strong> Don't depend on outside capital. <strong>Pool the rescue.</strong> A federation absorbs shocks no single house can. <strong>Cap the pay.</strong> Compression eliminates the faction over money. <strong>Run the school.</strong> Continuity is a curriculum, not a creed. <strong>Build your own safety net</strong> when the state's doesn't fit. <strong>Split before you sprawl.</strong></p>
+    </div>
+  </div>
+  <div class="srcs"><b>Sources</b>&nbsp; <a href="https://www.mondragon-corporation.com/en/annual-report/">Mondragón annual report 2024</a> · <a href="https://www.laboralkutxa.com/">laboralkutxa.com</a> · MIT Sloan study of Fagor relocation (2015) · Whyte &amp; Whyte, <em>Making Mondragón</em> · Ana María Peredo et al., <em>Annual Review of Sociology</em>, 2018.</div>
+</section>
+
+<!-- ============ 16 · MONDRAGÓN 3 · lessons + critiques ============ -->
+<section class="slide">
+  <div class="kicker"><span>Closing case · Mondragón 3 of 3 · lessons &amp; critiques</span><span class="seg">16</span></div>
+  <div class="body">
+    <h2>What Mondragón teaches — and what it doesn't</h2>
+    <div class="cols c2">
+      <div class="card">
+        <span class="tag">Five honest critiques</span>
+        <ul style="margin-top:3px">
+          <li style="font-size:13px"><strong>Hired labor problem.</strong> ~30–40% of total MCC employees are <em>not</em> worker-members — many are in foreign subsidiaries (Spain, China, Mexico) on conventional contracts. The principles don't fully extend overseas.</li>
+          <li style="font-size:13px"><strong>The Fagor collapse (2013).</strong> €859M debt; 1,800 workers in the original co-op; the inter-cooperation fund could not save the <em>firm</em>, only the people. Showed scale + global appliance market = real exposure.</li>
+          <li style="font-size:13px"><strong>Ulma + Orona exit (Dec 2024).</strong> Two of the largest co-ops (~13% of the workforce) <strong>voted to leave the federation</strong>, seeking autonomy over their own capital. They stay worker-coops; they stop paying into the shared fund. <em>Autonomy vs. solidarity</em> is permanent.</li>
+          <li style="font-size:13px"><strong>Cultural specificity.</strong> Built on Basque communitarian ethos. The model travels imperfectly — Cleveland's Evergreen Cooperatives (modeled on Mondragón) have grown more slowly and stayed smaller.</li>
+          <li style="font-size:13px"><strong>Not a commune.</strong> Workers go home to private households at end of shift. The model addresses production, not life.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <span class="tag" style="color:var(--gold)">Five things that transfer cleanly into commune design</span>
+        <ul style="margin-top:3px">
+          <li style="font-size:13px"><strong>1 · The internal bank.</strong> Twin Oaks / FEC has PEACH; Bruderhof runs internal Community Trust accounting; CLTs recycle subsidy. <em>Build the financial engine inside.</em></li>
+          <li style="font-size:13px"><strong>2 · The mutual-aid pool.</strong> Federations (FEC, GEN, FIC) collect contributions; member projects draw on them in crisis. Same shape as Mondragón's inter-cooperation fund.</li>
+          <li style="font-size:13px"><strong>3 · The voted pay-equity rule.</strong> Some Bruderhof communities have no internal money at all; FEC equalizes labor credits; Mondragón caps the ratio. <em>The decision must be visible and re-voted.</em></li>
+          <li style="font-size:13px"><strong>4 · The education flywheel.</strong> FIC's <em>Communities</em> magazine + courses; GEN's Gaia Education curriculum; Bruderhof's internal Anabaptist schools. <em>Continuity is taught.</em></li>
+          <li style="font-size:13px"><strong>5 · The 100–500 person ceiling.</strong> Twin Oaks caps at ~100, then spawns Acorn and Cambia. Mondragón co-ops split at ~500. <em>Same pattern, same reason.</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card ink" style="flex:none">
+      <p style="font-size:14.5px;color:#EDE2C9;line-height:1.55"><strong style="color:#fff">The closing teaching point.</strong> Mondragón does not solve communal life — it doesn't try to. What it solves is the <strong style="color:#fff">institutional half</strong>: bank, federation, pay-rule, training, safety net, scale discipline. Every successful contemporary commune borrows some version of all six. The commune still has to do the harder half — sharing residence, sharing meals, raising children together, mediating conflict in person — but the institutional half is no longer a mystery. <strong style="color:#fff">It's a manual</strong>, and Mondragón wrote it.</p>
+    </div>
+    <div class="card" style="flex:none;border-left:3px solid var(--gold);background:#F0E2B8">
+      <span class="tag" style="color:var(--gold)">Mini-exercise · 2 minutes</span>
+      <p style="font-size:13.5px;line-height:1.5"><strong>Pick one</strong> of the five transferable mechanisms (right column). On your phone or a card: write the version <em>your</em> commune would use. Bank? Pool? Cap? School? Replication trigger? One sentence.</p>
+    </div>
+  </div>
+  <div class="srcs"><b>Further reading</b>&nbsp; Whyte &amp; Whyte, <em><a href="https://www.cornellpress.cornell.edu/book/9780875461823/making-mondragon/">Making Mondragón</a></em> (1988) · Race Mathews, <em>Jobs of Our Own</em> (1999) · Sharryn Kasmir, <em>The Myth of Mondragón</em> (1996) — the critical anthropology · Ulma/Orona exit coverage: <em>El País</em>, Dec 2024 · John Restakis, <em>Humanizing the Economy</em> · <a href="https://www.mondragon-corporation.com/en/annual-report/">annual report</a>.</div>
+</section>
+
+<!-- ============ 17 · DURABILITY TOOLKIT (reframed) ============ -->
+<section class="slide">
+  <div class="kicker"><span>The payoff · what to borrow</span><span class="seg">17</span></div>
+  <div class="body">
+    <h2>The durability toolkit — twelve inventions, cross-referenced</h2>
+    <p class="lede" style="margin-bottom:0">Compiled from every commune we covered tonight. Each invention is named once; the working examples that use it are listed beneath. Borrow from any column into your own design.</p>
+    <div class="cols c3">
+      <div class="card tight">
+        <span class="tag">Finance</span>
+        <h3 style="font-size:14.5px">1 · Internal bank or revenue engine</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> Caja Laboral (~€26B). <strong>Twin Oaks:</strong> hammocks + tofu + seeds. <strong>Bruderhof:</strong> Community Playthings + Rifton Equipment. <strong>Acorn:</strong> Southern Exposure Seed Exchange. <strong>FEC:</strong> PEACH catastrophic-health fund.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Property</span>
+        <h3 style="font-size:14.5px">2 · A lock against the sellout</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>CLTs:</strong> 99-year ground lease + resale formula. <strong>FEC:</strong> non-transferable membership. <strong>Dancing Rabbit:</strong> ecological covenants binding all members. <strong>Bruderhof:</strong> common purse with no individual claim. <strong>Damanhur:</strong> constitution requiring supermajority to dissolve.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Membership</span>
+        <h3 style="font-size:14.5px">3 · A real filter (visit → candidacy → vote)</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> 3-wk visit → provisional → vote. <strong>FEC:</strong> 1+ yr "Community-in-Dialogue." <strong>Bruderhof:</strong> multi-year novitiate + lifelong vow. <strong>Yamagishi:</strong> mandatory Tokkoh Specialty Course. <strong>Auroville:</strong> 1-yr "Newcomer" status. <strong>Mondragón:</strong> probation + capital stake.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Federation</span>
+        <h3 style="font-size:14.5px">4 · Delegate federation above the unit</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>FEC:</strong> 8 income-sharing communes. <strong>FIC:</strong> 1,300+ ICs. <strong>GEN:</strong> ~10,000 ecovillages, 5 regional nets. <strong>Mondragón Corporation:</strong> 81 co-ops. <strong>Camphill Movement:</strong> ~100 sites worldwide. <strong>Damanhur:</strong> 30+ nuclei, federal assembly.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Pay / labor</span>
+        <h3 style="font-size:14.5px">5 · A voted compression rule</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> ~6× ratio, voted annually. <strong>Twin Oaks / FEC:</strong> 1 hr = 1 labor credit, all work equal. <strong>Bruderhof / Camphill:</strong> no internal money. <strong>Catholic Worker:</strong> no salaries at all.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Cadence</span>
+        <h3 style="font-size:14.5px">6 · Forced ritual of contact</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Cohousing:</strong> common dinner 3× weekly. <strong>Bruderhof:</strong> daily prayer + meals. <strong>Ganas:</strong> daily Feedback sessions. <strong>Konohana:</strong> morning meeting + Otonano-katari. <strong>Twin Oaks:</strong> Planner cycle. <strong>Findhorn:</strong> twice-daily attunement.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Talent</span>
+        <h3 style="font-size:14.5px">7 · The education flywheel</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón University</strong> + Otalora. <strong>FIC:</strong> <em>Communities</em> magazine + Christian/Bressen consulting. <strong>GEN / Gaia Education:</strong> EDE certificate in 50+ countries. <strong>Findhorn:</strong> residential courses. <strong>Bruderhof:</strong> internal Anabaptist schools through K-12.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Welfare</span>
+        <h3 style="font-size:14.5px">8 · Internal mutual aid &amp; healthcare</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> Lagun Aro (pension + disability). <strong>FEC:</strong> PEACH catastrophic-health fund + LEX labor exchange. <strong>Bruderhof / Camphill:</strong> total care from common purse. <strong>Damanhur:</strong> own hospital.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Scale</span>
+        <h3 style="font-size:14.5px">9 · Cap-and-replicate at ~100–500</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> caps at ~100, spawned Acorn (1993) + Cambia (2014). <strong>Mondragón:</strong> splits co-ops at ~500. <strong>Damanhur:</strong> nuclei at 15–25. <strong>Bruderhof:</strong> splits at ~300 per community.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Governance</span>
+        <h3 style="font-size:14.5px">10 · Written covenant + conflict process</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> Planner-Manager + "Process" group. <strong>FEC:</strong> federation bylaws. <strong>Damanhur:</strong> own constitution. <strong>Auroville:</strong> Auroville Foundation Act. <strong>Ganas:</strong> Feedback as conflict process.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Legal</span>
+        <h3 style="font-size:14.5px">11 · A real legal vehicle</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>CLTs:</strong> 501(c)(3) + tripartite board. <strong>Mondragón:</strong> Spanish cooperative law. <strong>Bruderhof:</strong> recognized US religious order. <strong>Auroville:</strong> Indian parliamentary act. <strong>FEC:</strong> 501(c)(3) federation umbrella.</p>
+      </div>
+      <div class="card tight">
+        <span class="tag">Story</span>
+        <h3 style="font-size:14.5px">12 · A public-facing legible story</h3>
+        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Findhorn:</strong> UN Habitat Best Practice. <strong>Auroville:</strong> UNESCO endorsement. <strong>Mondragón:</strong> annual report + university research. <strong>Twin Oaks:</strong> Kinkade's <em>Is It Utopia Yet?</em> + visitor program. <strong>Catholic Worker:</strong> the newspaper itself.</p>
+      </div>
+    </div>
+    <div class="card ink tight" style="flex:none">
+      <span class="tag" style="color:#D9C77E">Mini-exercise · 90 seconds</span>
+      <p style="font-size:13px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">Circle the 3 inventions</strong> above that your commune already has a plan for, and <strong style="color:#fff">underline the 3 that scare you most</strong>. The underlined three are tonight's homework — bring partial answers to Session 5.</p>
+    </div>
+  </div>
+  <div class="note"><b>This is the slide to photograph.</b> None of these is ideological. Every one is plumbing. The classical theorists wrote the manifesto; the working cases wrote the operating manual.</div>
+</section>
+
+<!-- ============ INTERACTIVE HOMEWORK ============ -->
+<section class="slide" id="homeworkSlide">
+  <div class="kicker"><span>Take-home · interactive · score &amp; export your commune</span><span class="seg">00</span></div>
+  <div class="body">
+    <h2>Homework — score your commune on the 12-tool kit</h2>
+    <p class="lede" style="margin-bottom:0">Drag each tool's slider from 0 (no plan) to 3 (built &amp; running). The radar updates live; "export" copies a paste-able summary to your clipboard for Session 5.</p>
+    <div class="hw-grid">
+      <div class="hw-controls">
+        <div class="hw-row" data-tool="bank"><span class="hw-label">1 · Internal bank / revenue engine</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="lock"><span class="hw-label">2 · Lock against the sellout</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="filter"><span class="hw-label">3 · Real membership filter</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="federation"><span class="hw-label">4 · Federation above the unit</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="pay"><span class="hw-label">5 · Voted compression rule (pay)</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="cadence"><span class="hw-label">6 · Forced cadence of contact</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="school"><span class="hw-label">7 · Education flywheel</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="welfare"><span class="hw-label">8 · Internal mutual aid / healthcare</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="scale"><span class="hw-label">9 · Cap-and-replicate at 100–500</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="governance"><span class="hw-label">10 · Written covenant + conflict process</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="legal"><span class="hw-label">11 · Real legal vehicle</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+        <div class="hw-row" data-tool="story"><span class="hw-label">12 · Public-facing legible story</span><input type="range" min="0" max="3" value="0" class="hw-slider"><span class="hw-val">0</span></div>
+      </div>
+      <div class="hw-right">
+        <div class="hw-readout">
+          <div class="hw-score-block">
+            <span class="hw-score-label">Toolkit score</span>
+            <span class="hw-score-val"><span id="hwScore">0</span><small> / 36</small></span>
+          </div>
+          <div class="hw-bar"><div class="hw-fill" id="hwFill" style="width:0%"></div></div>
+          <p class="hw-verdict" id="hwVerdict">Move the sliders to score your commune.</p>
+        </div>
+        <div class="hw-bench" id="hwBench">
+          <span class="hw-bench-label">Closest contemporary case</span>
+          <span class="hw-bench-name" id="hwBenchName">—</span>
+          <span class="hw-bench-note" id="hwBenchNote">Adjust sliders to see your closest match.</span>
+        </div>
+        <button id="hwExport" class="copy-final" style="margin-top:8px">⧉&nbsp; Copy my score + bring to Session 5</button>
+      </div>
+    </div>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft);letter-spacing:.08em;text-align:center;flex:none">
+      Scale · <b style="color:var(--red)">0</b> no plan · <b style="color:var(--red)">1</b> sketch on paper · <b style="color:var(--red)">2</b> drafted &amp; agreed · <b style="color:var(--red)">3</b> built &amp; running
+    </p>
+  </div>
+</section>
+
+<!-- ============ 20 · CLOSE ============ -->
+<section class="slide title-slide">
+  <div class="body">
+    <div class="eyebrow">Session 4 · ends here</div>
+    <h1 style="font-size:62px">The manifesto is<br>the easy document.</h1>
+    <div class="title-rule"></div>
+    <button class="copy-final" id="copyFinal">⧉&nbsp; Copy all my slide notes</button>
+    <div class="copy-hint">Exports every comment you typed in the Notes panel, slide by slide, to your clipboard.</div>
+    <p class="lede" style="max-width:46ch;margin-top:22px">The running cases all wrote a second one — the operating manual. Next session, you write yours: governance, membership, and the membrane.</p>
+    <div class="title-meta" style="margin-top:16px">
+      <b>Read for next time —</b><br>
+      Kat Kinkade, <em>Is It Utopia Yet?</em> · Diana Leafe Christian, <em>Creating a Life Together</em><br>
+      Whyte &amp; Whyte, <em>Making Mondragón</em> · Kasmir, <em>The Myth of Mondragón</em><br>
+      John Restakis, <em>Humanizing the Economy</em> · GEN, <em>Ecovillage: 1001 Ways to Heal the Planet</em><br>
+      <span style="color:var(--red)"><a href="https://www.ic.org/">ic.org</a> · <a href="https://www.thefec.org/">thefec.org</a> · <a href="https://ecovillage.org/">ecovillage.org</a> · <a href="https://www.ganas.org/">ganas.org</a> · <a href="https://www.bruderhof.com/">bruderhof.com</a> · <a href="https://camphillvillage.org/">camphillvillage.org</a> · <a href="https://catholicworker.org/">catholicworker.org</a> · <a href="https://www.mondragon-corporation.com/">mondragon-corporation.com</a></span>
+    </div>
+  </div>
+  <div class="qr-block">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=https%3A%2F%2Fronturetzky.github.io%2Fsession4-non-weird-communes%2F" alt="QR code to deck">
+    <div class="qr-cap">Take the deck home<br>ronturetzky.github.io/<br>session4-non-weird-communes</div>
+  </div>
+  <div class="folio"><span>Contemporary Communes</span><span class="seg">Thank you</span></div>
+</section>
+
+</div>
+
+<!-- nav -->
+<div id="count">01 / 23</div>
+<button class="navbtn" id="prev">‹</button>
+<button class="navbtn" id="next">›</button>
+<div class="clickzone" id="zone-prev"></div>
+<div class="clickzone" id="zone-next"></div>
+
+<!-- slide notes -->
+<button id="noteToggle" title="Toggle slide notes — shortcut: N"><span>✎ Notes</span><span class="dot"></span></button>
+<div id="notePanel">
+  <div class="np-head"><span id="npSlide">Slide 01 / 23</span><span class="np-x" id="npClose" title="Close">✕</span></div>
+  <div class="np-title" id="npTitle">—</div>
+  <textarea id="noteArea" placeholder="Type your comments for this slide here… Notes are kept as you move between slides — press Copy to export them all."></textarea>
+  <div class="np-foot">
+    <span class="np-count" id="npCount">0 slides noted</span>
+    <button class="copybtn" id="npCopy">Copy all notes</button>
+  </div>
+</div>
+
+<script>
+  var slides = document.querySelectorAll('.slide');
+  var total = slides.length;
+  var i = 0;
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+
+  function pad(n){return (n<10?'0':'')+n;}
+
+  slides.forEach(function(s,idx){
+    var seg = s.querySelector('.kicker .seg');
+    if(seg) seg.textContent = pad(idx+1);
+  });
+
+  function show(n){
+    if(n<0)n=0; if(n>total-1)n=total-1;
+    slides[i].classList.remove('active');
+    i=n;
+    slides[i].classList.add('active');
+    count.textContent = pad(i+1)+' / '+pad(total);
+    progress.style.width = ((i)/(total-1)*100)+'%';
+    slides[i].scrollTop = 0;
+    refreshNotePanel();
+  }
+  function next(){show(i+1);}
+  function prev(){show(i-1);}
+
+  document.getElementById('next').addEventListener('click',next);
+  document.getElementById('prev').addEventListener('click',prev);
+  document.getElementById('zone-next').addEventListener('click',next);
+  document.getElementById('zone-prev').addEventListener('click',prev);
+
+  document.addEventListener('keydown',function(e){
+    if(e.target && (e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')  {e.preventDefault();next();}
+    if(e.key==='ArrowLeft' ||e.key==='PageUp')                 {e.preventDefault();prev();}
+    if(e.key==='Home'){show(0);}
+    if(e.key==='End'){show(total-1);}
+    if(e.key==='n'||e.key==='N'){toggleNotes();}
+  });
+
+  var notes = [];
+  for(var kk=0;kk<total;kk++) notes[kk]='';
+
+  var notePanel  = document.getElementById('notePanel');
+  var noteToggle = document.getElementById('noteToggle');
+  var noteArea   = document.getElementById('noteArea');
+  var npSlide    = document.getElementById('npSlide');
+  var npTitle    = document.getElementById('npTitle');
+  var npCount    = document.getElementById('npCount');
+
+  function slideTitle(idx){
+    var h = slides[idx].querySelector('h1, h2');
+    if(!h) return 'Slide '+(idx+1);
+    var tmp = document.createElement('div');
+    tmp.innerHTML = h.innerHTML.replace(/<br\s*\/?>/gi,' ');
+    return (tmp.textContent||'').replace(/\s+/g,' ').trim();
+  }
+  function notedCount(){
+    var n=0;
+    for(var k=0;k<total;k++){ if(notes[k] && notes[k].trim()) n++; }
+    return n;
+  }
+  function refreshNotePanel(){
+    if(!notePanel) return;
+    npSlide.textContent = 'Slide '+pad(i+1)+' / '+pad(total);
+    npTitle.textContent = slideTitle(i);
+    if(document.activeElement !== noteArea) noteArea.value = notes[i] || '';
+    var n = notedCount();
+    npCount.textContent = n + (n===1 ? ' slide noted' : ' slides noted');
+    noteToggle.classList.toggle('has', !!(notes[i] && notes[i].trim()));
+  }
+  function toggleNotes(){
+    notePanel.classList.toggle('open');
+    if(notePanel.classList.contains('open')){ refreshNotePanel(); noteArea.focus(); }
+  }
+
+  noteArea.addEventListener('input',function(){
+    notes[i] = noteArea.value;
+    var n = notedCount();
+    npCount.textContent = n + (n===1 ? ' slide noted' : ' slides noted');
+    noteToggle.classList.toggle('has', !!(notes[i] && notes[i].trim()));
+  });
+  noteToggle.addEventListener('click',toggleNotes);
+  document.getElementById('npClose').addEventListener('click',function(){
+    notePanel.classList.remove('open');
+  });
+
+  function buildExport(){
+    var out = 'SESSION 4 — CONTEMPORARY COMMUNES THAT WORK — SLIDE NOTES\n';
+    out += 'Exported ' + new Date().toLocaleString() + '\n';
+    out += '====================================================\n\n';
+    var any = false;
+    for(var k=0;k<total;k++){
+      var c = (notes[k]||'').trim();
+      if(!c) continue;
+      any = true;
+      out += '— Slide ' + pad(k+1) + ' · ' + slideTitle(k) + ' —\n';
+      out += c + '\n\n';
+    }
+    if(!any) out += '(No notes yet — open the Notes panel on any slide and start typing.)\n';
+    return out;
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.top='-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function flashDone(btn){
+    if(!btn) return;
+    if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
+    btn.innerHTML = 'Copied ✓';
+    btn.classList.add('done');
+    setTimeout(function(){
+      btn.innerHTML = btn.getAttribute('data-label');
+      btn.classList.remove('done');
+    },1700);
+  }
+  function copyNotes(btn){
+    var text = buildExport();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){ flashDone(btn); },
+        function(){ fallbackCopy(text); flashDone(btn); }
+      );
+    } else {
+      fallbackCopy(text); flashDone(btn);
+    }
+  }
+  document.getElementById('npCopy').addEventListener('click',function(){ copyNotes(this); });
+  var cf = document.getElementById('copyFinal');
+  if(cf) cf.addEventListener('click',function(){ copyNotes(this); });
+
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(dx<-50)next(); else if(dx>50)prev();
+    x0=null;
+  });
+
+  // ---------- interactive scaling tabs ----------
+  document.querySelectorAll('.scale-tab').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var scale = btn.getAttribute('data-scale');
+      var parentSlide = btn.closest('.slide');
+      parentSlide.querySelectorAll('.scale-tab').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      parentSlide.querySelectorAll('.scale-panel').forEach(function(p){
+        p.classList.toggle('active', p.getAttribute('data-scale') === scale);
+      });
+      var fill = parentSlide.querySelector('.scale-fill');
+      if(fill) fill.style.width = scale + '%';
+    });
+  });
+
+  // ---------- interactive homework ----------
+  (function(){
+    var hwSlide = document.getElementById('homeworkSlide');
+    if(!hwSlide) return;
+    var sliders = hwSlide.querySelectorAll('.hw-slider');
+    var scoreEl = document.getElementById('hwScore');
+    var fillEl  = document.getElementById('hwFill');
+    var verdEl  = document.getElementById('hwVerdict');
+    var benchN  = document.getElementById('hwBenchName');
+    var benchT  = document.getElementById('hwBenchNote');
+    var benchmarks = [
+      { name: 'Pre-formation', threshold: 0,  note: 'You\'re at the values-statement stage. The toolkit is your roadmap.' },
+      { name: 'Forming intentional community', threshold: 6, note: 'Roughly where most new ICs sit at year one. Next: legal vehicle + filter.' },
+      { name: 'Cohousing-class', threshold: 12, note: 'Close to Danish-cohousing infrastructure: residence + cadence + light filter.' },
+      { name: 'CLT-hosted ecovillage', threshold: 18, note: 'Comparable to EcoVillage at Ithaca / Earthaven / Sirius.' },
+      { name: 'FEC-class commune', threshold: 24, note: 'Twin Oaks / Acorn / East Wind territory: full pooling + filter + federation.' },
+      { name: 'Mondragón-class federation', threshold: 30, note: 'Cooperative-cousin top tier: bank + federation + university + welfare entity.' }
+    ];
+    function pickBenchmark(score){
+      var best = benchmarks[0];
+      for(var i=0;i<benchmarks.length;i++){
+        if(score >= benchmarks[i].threshold) best = benchmarks[i];
+      }
+      return best;
+    }
+    function verdict(score){
+      if(score < 6)  return 'Pre-formation. The toolkit is the roadmap from here.';
+      if(score < 12) return 'Forming. Pick the two lowest-scored tools — those break first.';
+      if(score < 20) return 'Working IC profile. The membrane is starting to hold.';
+      if(score < 28) return 'Strong commune profile. Add the missing infrastructure pieces.';
+      return 'Federation-class profile. Bring this score to Session 5.';
+    }
+    function refresh(){
+      var s = 0;
+      sliders.forEach(function(sl){
+        var v = parseInt(sl.value,10);
+        sl.parentElement.querySelector('.hw-val').textContent = v;
+        s += v;
+      });
+      scoreEl.textContent = s;
+      fillEl.style.width = (s / 36 * 100) + '%';
+      verdEl.textContent = verdict(s);
+      var b = pickBenchmark(s);
+      benchN.textContent = b.name;
+      benchT.textContent = b.note;
+    }
+    sliders.forEach(function(sl){ sl.addEventListener('input', refresh); });
+    var exp = document.getElementById('hwExport');
+    if(exp){
+      exp.addEventListener('click', function(){
+        var lines = ['MY COMMUNE · DURABILITY-TOOLKIT SCORE'];
+        lines.push('Exported ' + new Date().toLocaleString());
+        lines.push('=========================================');
+        var total = 0;
+        hwSlide.querySelectorAll('.hw-row').forEach(function(row){
+          var label = row.querySelector('.hw-label').textContent.trim();
+          var v = parseInt(row.querySelector('.hw-slider').value,10);
+          total += v;
+          lines.push(label + ' — ' + v + '/3');
+        });
+        lines.push('-----------------------------------------');
+        lines.push('TOTAL: ' + total + ' / 36');
+        lines.push('Verdict: ' + verdict(total));
+        lines.push('Closest case: ' + pickBenchmark(total).name);
+        var text = lines.join('\n');
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ flashDone(exp); });
+        } else {
+          fallbackCopy(text); flashDone(exp);
+        }
+      });
+    }
+    refresh();
+  })();
+
+  show(0);
+</script>
+</body>
+</html>
