@@ -55,7 +55,7 @@
 
   .kicker{
     font-family:'IBM Plex Mono',monospace;
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--ink-soft);
     display:flex;justify-content:space-between;align-items:baseline;
     border-bottom:1px solid var(--line);
@@ -71,10 +71,10 @@
   }
 
   h1{font-family:'Fraunces',serif;font-weight:600;font-size:74px;line-height:.97;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
-  h2{font-family:'Fraunces',serif;font-weight:600;font-size:38px;line-height:1.02;letter-spacing:-.018em;font-variation-settings:"opsz" 90;margin-bottom:4px}
-  h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;line-height:1.1;font-variation-settings:"opsz" 40}
-  .lede{font-size:16.5px;line-height:1.48;color:var(--ink-soft);max-width:68ch}
-  p{font-size:14.5px;line-height:1.5}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:42px;line-height:1.02;letter-spacing:-.018em;font-variation-settings:"opsz" 90;margin-bottom:5px}
+  h3{font-family:'Fraunces',serif;font-weight:600;font-size:23px;line-height:1.12;font-variation-settings:"opsz" 40}
+  .lede{font-size:18.5px;line-height:1.5;color:var(--ink-soft);max-width:70ch}
+  p{font-size:16px;line-height:1.5}
   .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:11px}
   strong{font-weight:600;color:var(--ink)}
   em{font-style:italic}
@@ -82,7 +82,7 @@
   a:hover{border-bottom-color:var(--red)}
 
   .eyebrow{
-    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
     letter-spacing:.2em;text-transform:uppercase;color:var(--red);
     margin-bottom:14px;
   }
@@ -91,7 +91,7 @@
     margin-top:auto;flex:none;
     border-left:3px solid var(--red);
     background:var(--paper-2);
-    padding:9px 14px;font-size:12px;line-height:1.45;
+    padding:9px 14px;font-size:13px;line-height:1.45;
     color:var(--ink-soft);font-style:italic;
   }
   .note b{font-style:normal;color:var(--ink);font-weight:600}
@@ -205,7 +205,7 @@
     letter-spacing:.18em;text-transform:uppercase;color:var(--red);
   }
   .fc-node h3{font-size:14px;line-height:1.15}
-  .fc-node p{font-size:11px;line-height:1.42;color:var(--ink-soft)}
+  .fc-node p{font-size:12px;line-height:1.42;color:var(--ink-soft)}
 
   /* dots (general) */
   .dots{display:inline-flex;gap:4px;vertical-align:middle}
@@ -227,9 +227,9 @@
   .c-side{grid-template-columns:1.4fr .9fr}
   .card{
     border:1px solid var(--line);background:var(--paper-2);
-    padding:11px 13px;display:flex;flex-direction:column;gap:5px;
+    padding:12px 14px;display:flex;flex-direction:column;gap:6px;
   }
-  .card.tight{padding:9px 11px;gap:4px}
+  .card.tight{padding:10px 12px;gap:5px}
   .card.dark{background:var(--teal);color:#EDE5D3;border-color:var(--teal)}
   .card.dark h3,.card.dark strong{color:#fff}
   .card.dark .tag{color:#D9C77E}
@@ -243,15 +243,15 @@
     font-family:'IBM Plex Mono',monospace;font-size:10px;
     letter-spacing:.15em;text-transform:uppercase;color:var(--red);
   }
-  ul{list-style:none;display:flex;flex-direction:column;gap:4px}
-  ul li{font-size:12.5px;line-height:1.42;padding-left:14px;position:relative}
+  ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+  ul li{font-size:14px;line-height:1.45;padding-left:15px;position:relative}
   ul li::before{
-    content:"";position:absolute;left:0;top:6px;
+    content:"";position:absolute;left:0;top:7px;
     width:6px;height:6px;background:var(--red);
   }
   ul.teal li::before{background:var(--teal)}
-  ul.tight li{font-size:12px;line-height:1.4}
-  ul.dense li{font-size:11.5px;line-height:1.38;padding-left:12px}
+  ul.tight li{font-size:13px;line-height:1.42}
+  ul.dense li{font-size:13.5px;line-height:1.4;padding-left:13px}
   ul.dense li::before{width:5px;height:5px;top:6px}
 
   .stat-row{display:flex;gap:22px;flex-wrap:wrap}
@@ -303,7 +303,7 @@
     letter-spacing:.16em;text-transform:uppercase;color:var(--red);
   }
   .src-card h3{font-size:13px;line-height:1.2}
-  .src-card p{font-size:11px;line-height:1.4;color:var(--ink-soft)}
+  .src-card p{font-size:12px;line-height:1.4;color:var(--ink-soft)}
   .src-card .src-url{
     font-family:'IBM Plex Mono',monospace;font-size:9.5px;
     color:var(--red);word-break:break-all;
@@ -312,7 +312,7 @@
   /* quote block */
   .quote{
     border-left:3px solid var(--red);background:var(--paper-2);
-    padding:8px 12px;font-style:italic;font-size:12.5px;line-height:1.5;
+    padding:8px 12px;font-style:italic;font-size:13.5px;line-height:1.5;
     color:var(--ink);
   }
   .quote cite{
@@ -333,7 +333,7 @@
     font-family:'IBM Plex Mono',monospace;font-size:9.5px;
     letter-spacing:.1em;color:var(--red);
   }
-  .mini-grid .mc ul li{font-size:11px;line-height:1.35;padding-left:11px}
+  .mini-grid .mc ul li{font-size:12px;line-height:1.35;padding-left:11px}
   .mini-grid .mc ul li::before{width:5px;height:5px;top:5px}
   .mini-grid .mc .mc-link{
     font-family:'IBM Plex Mono',monospace;font-size:9.5px;
@@ -362,7 +362,7 @@
     font-family:'IBM Plex Mono',monospace;font-size:9.5px;
     letter-spacing:.1em;color:var(--red);
   }
-  .case-row .cr-body ul li{font-size:11px;line-height:1.4;padding-left:11px}
+  .case-row .cr-body ul li{font-size:12px;line-height:1.4;padding-left:11px}
   .case-row .cr-body ul li::before{width:5px;height:5px;top:5px}
   .case-row .cr-link{
     font-family:'IBM Plex Mono',monospace;font-size:9.5px;
@@ -381,7 +381,7 @@
     font-variation-settings:"opsz" 40;
   }
   .kit-item h3{font-size:14.5px;margin-bottom:3px}
-  .kit-item p{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+  .kit-item p{font-size:12.5px;color:var(--ink-soft);line-height:1.4}
 
   /* spectrum */
   .spectrum{margin:4px 0 2px}
@@ -416,7 +416,7 @@
     font-family:'Fraunces',serif;font-weight:600;font-size:18px;
     color:var(--red);line-height:1;
   }
-  .principles .pr h3{font-size:12.5px;line-height:1.15}
+  .principles .pr h3{font-size:13.5px;line-height:1.15}
   .principles .pr p{font-size:10.5px;color:var(--ink-soft);line-height:1.35}
 
   /* nav */
@@ -433,7 +433,7 @@
   #count{
     position:fixed;bottom:18px;right:160px;z-index:50;height:38px;
     display:flex;align-items:center;color:var(--paper);
-    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.12em;
     background:rgba(33,30,26,.85);padding:0 14px;border:1px solid var(--paper);
   }
   .clickzone{position:fixed;top:0;bottom:60px;width:14%;z-index:40;cursor:pointer}
@@ -445,7 +445,7 @@
     height:38px;padding:0 15px;
     border:1px solid var(--paper);background:rgba(33,30,26,.85);
     color:var(--paper);cursor:pointer;
-    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
     letter-spacing:.12em;text-transform:uppercase;
     display:flex;align-items:center;gap:8px;
   }
@@ -502,7 +502,7 @@
     margin-top:24px;align-self:flex-start;
     display:inline-flex;align-items:center;gap:10px;
     border:1px solid var(--ink);background:var(--ink);color:var(--paper);
-    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
     letter-spacing:.12em;text-transform:uppercase;
     padding:13px 22px;cursor:pointer;
   }
@@ -527,7 +527,7 @@
     padding:3px 0;border-bottom:1px dashed var(--line-soft);
   }
   .hw-row:last-child{border-bottom:none}
-  .hw-label{font-size:11.5px;color:var(--ink);letter-spacing:.02em}
+  .hw-label{font-size:12.5px;color:var(--ink);letter-spacing:.02em}
   .hw-slider{
     -webkit-appearance:none;appearance:none;
     width:100%;height:6px;background:var(--paper-3);
@@ -569,7 +569,7 @@
     transition:width .35s ease;
   }
   .hw-verdict{
-    font-size:12.5px;line-height:1.4;color:var(--ink);font-style:italic;
+    font-size:13.5px;line-height:1.4;color:var(--ink);font-style:italic;
   }
   .hw-bench{
     border:1px solid var(--ink);background:var(--ink);color:var(--paper);
@@ -582,7 +582,7 @@
   .hw-bench-name{
     font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:#fff;line-height:1.1;
   }
-  .hw-bench-note{font-size:11.5px;color:#D9CDB4;line-height:1.4}
+  .hw-bench-note{font-size:12.5px;color:#D9CDB4;line-height:1.4}
 
   /* NY state map */
   .ny-map-wrap{
@@ -592,7 +592,7 @@
   .ny-map{width:100%;height:auto;display:block;background:var(--paper)}
   .ny-legend{
     display:flex;flex-direction:column;gap:6px;
-    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
     color:var(--ink);justify-content:center;
   }
   .ny-legend .leg-item{display:flex;gap:8px;align-items:flex-start}
@@ -600,10 +600,10 @@
     flex:none;width:20px;height:20px;border-radius:50%;
     background:var(--red);color:var(--paper);
     display:inline-flex;align-items:center;justify-content:center;
-    font-size:11px;font-weight:600;line-height:1;font-family:'Fraunces',serif;
+    font-size:12px;font-weight:600;line-height:1;font-family:'Fraunces',serif;
   }
   .ny-legend .leg-body{display:flex;flex-direction:column;gap:1px}
-  .ny-legend .leg-name{font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.04em;font-family:'Spline Sans',sans-serif}
+  .ny-legend .leg-name{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.04em;font-family:'Spline Sans',sans-serif}
   .ny-legend .leg-meta{font-size:9.5px;color:var(--ink-soft);letter-spacing:.08em}
 
   /* inline mini-lens chip (case rows) */
@@ -615,7 +615,7 @@
   }
   .cr-lens .cl-item{display:inline-flex;align-items:center;gap:3px}
   .cr-lens .cl-lbl{color:var(--ink-soft);text-transform:uppercase}
-  .cr-lens .cl-val{font-family:'Fraunces',serif;font-size:12px;font-weight:600;color:var(--red);line-height:1}
+  .cr-lens .cl-val{font-family:'Fraunces',serif;font-size:13px;font-weight:600;color:var(--red);line-height:1}
   .cr-lens .cl-dots{display:inline-flex;gap:1.5px;margin-left:1px}
   .cr-lens .cl-dots .d{width:4.5px;height:4.5px;border-radius:50%;border:1px solid var(--ink);display:inline-block}
   .cr-lens .cl-dots .d.on{background:var(--red);border-color:var(--red)}
@@ -665,7 +665,7 @@
     border:1px solid var(--ink-soft);
     padding:9px 12px 10px;
     font-family:'IBM Plex Mono',monospace;
-    font-size:11px;line-height:1.5;color:var(--ink);
+    font-size:12px;line-height:1.5;color:var(--ink);
     position:relative;
     box-shadow:0 2px 6px rgba(33,30,26,.12);
   }
@@ -681,7 +681,7 @@
     color:var(--red);border-bottom:1px solid var(--line);
     padding-bottom:3px;margin-bottom:5px;
   }
-  .doc-snippet .doc-body{font-style:italic;font-size:11px}
+  .doc-snippet .doc-body{font-style:italic;font-size:12px}
   .doc-snippet .redact{
     background:var(--ink);color:transparent;
     padding:0 14px;margin:0 2px;user-select:none;border-radius:1px;
@@ -748,9 +748,9 @@
     <h2>Last week the theory. Tonight the practice.</h2>
     <p class="lede">Session&nbsp;3 was the classical canon — More, Owen, Fourier, the anarchists. Tonight we look at the contemporary communes <strong>that are running right now</strong>: Twin Oaks, Findhorn, Damanhur, Dancing Rabbit, Ganas, Bruderhof — and the federations (FEC, FIC, GEN) holding the whole movement together. Same five lenses as last week, scored in the corner of each slide. Plus a closing three-slide deep-dive on Mondragón — the cooperative cousin whose institutional machinery is the most fully developed in the movement.</p>
     <div class="cols c3" style="flex:none;margin-top:4px">
-      <div class="card"><span class="tag">Same instrument</span><h3>The five lenses</h3><p style="font-size:12.5px;color:var(--ink-soft)">Property · Governance · Labor · Membership · Outside — scored 0–3, exactly as last week. Shown in the corner of every case slide.</p></div>
-      <div class="card dark"><span class="tag">New question</span><h3>What makes them work?</h3><p style="font-size:12.5px;color:#D9CDB4">Session 3 scored <em>positions</em>. Tonight we isolate the <strong style="color:#fff">six recurring inventions</strong> that show up across every long-running case.</p></div>
-      <div class="card"><span class="tag">The payoff</span><h3>A durability toolkit</h3><p style="font-size:12.5px;color:var(--ink-soft)">Six concrete inventions you can borrow straight into your own values statement. Bring last week's draft for the exercise.</p></div>
+      <div class="card"><span class="tag">Same instrument</span><h3>The five lenses</h3><p style="font-size:13.5px;color:var(--ink-soft)">Property · Governance · Labor · Membership · Outside — scored 0–3, exactly as last week. Shown in the corner of every case slide.</p></div>
+      <div class="card dark"><span class="tag">New question</span><h3>What makes them work?</h3><p style="font-size:13.5px;color:#D9CDB4">Session 3 scored <em>positions</em>. Tonight we isolate the <strong style="color:#fff">six recurring inventions</strong> that show up across every long-running case.</p></div>
+      <div class="card"><span class="tag">The payoff</span><h3>A durability toolkit</h3><p style="font-size:13.5px;color:var(--ink-soft)">Six concrete inventions you can borrow straight into your own values statement. Bring last week's draft for the exercise.</p></div>
     </div>
   </div>
   <div class="note"><b>Framing.</b> Same instrument, pointed at things actually running today — and a clearer line between communes and the cooperative structures that learn from them.</div>
@@ -773,7 +773,7 @@
           <li style="color:#F4E7D6"><strong style="color:#fff">Internal economy.</strong> A way to produce or earn for the whole, not just individuals.</li>
           <li style="color:#F4E7D6"><strong style="color:#fff">Lock against private extraction.</strong> Members can't cash out personal shares.</li>
         </ul>
-        <p style="font-size:11px;color:#F0D9C2;line-height:1.4"><em>Cases:</em> <a href="https://www.twinoaks.org/" style="color:#fff">Twin Oaks</a> · <a href="https://www.acorncommunity.org/" style="color:#fff">Acorn</a> · <a href="https://www.bruderhof.com/" style="color:#fff">Bruderhof</a> · <a href="https://www.nomadelfia.it/" style="color:#fff">Nomadelfia</a> · <a href="https://www.ganas.org/" style="color:#fff">Ganas</a> · <a href="https://camphillvillage.org/" style="color:#fff">Camphill</a> · <a href="https://catholicworker.org/" style="color:#fff">Catholic Worker</a> · Yamagishi.</p>
+        <p style="font-size:12px;color:#F0D9C2;line-height:1.4"><em>Cases:</em> <a href="https://www.twinoaks.org/" style="color:#fff">Twin Oaks</a> · <a href="https://www.acorncommunity.org/" style="color:#fff">Acorn</a> · <a href="https://www.bruderhof.com/" style="color:#fff">Bruderhof</a> · <a href="https://www.nomadelfia.it/" style="color:#fff">Nomadelfia</a> · <a href="https://www.ganas.org/" style="color:#fff">Ganas</a> · <a href="https://camphillvillage.org/" style="color:#fff">Camphill</a> · <a href="https://catholicworker.org/" style="color:#fff">Catholic Worker</a> · Yamagishi.</p>
       </div>
       <div class="card dark">
         <span class="tag">Category 2 · the wider tent</span>
@@ -786,7 +786,7 @@
           <li style="color:#E3D8BF"><strong style="color:#fff">Property can be private.</strong> Members may own their homes outright (cohousing) or hold a lease (CLT).</li>
           <li style="color:#E3D8BF"><strong style="color:#fff">Income does <em>not</em> have to be pooled.</strong> What distinguishes IC from commune.</li>
         </ul>
-        <p style="font-size:11px;color:#D9C77E;line-height:1.4"><em>Body:</em> <a href="https://www.ic.org/" style="color:#fff">Foundation for Intentional Community</a> · 1,300+ in directory · <em>every commune is an IC; not every IC is a commune.</em></p>
+        <p style="font-size:12px;color:#D9C77E;line-height:1.4"><em>Body:</em> <a href="https://www.ic.org/" style="color:#fff">Foundation for Intentional Community</a> · 1,300+ in directory · <em>every commune is an IC; not every IC is a commune.</em></p>
       </div>
       <div class="card gold">
         <span class="tag" style="color:var(--gold)">Category 3 · the ecological wing</span>
@@ -799,12 +799,12 @@
           <li><strong>Trained in a curriculum.</strong> Gaia Education's EDE certificate; UNESCO-recognized; ~30,000 graduates.</li>
           <li><strong>Audited against UN SDGs.</strong> All 17 Sustainable Development Goals mapped annually by GEN.</li>
         </ul>
-        <p style="font-size:11px;line-height:1.4"><em>Body:</em> <a href="https://ecovillage.org/">Global Ecovillage Network (GEN)</a> · ~10,000 worldwide · 5 regional federations · UN ECOSOC consultative status since 2000.</p>
+        <p style="font-size:12px;line-height:1.4"><em>Body:</em> <a href="https://ecovillage.org/">Global Ecovillage Network (GEN)</a> · ~10,000 worldwide · 5 regional federations · UN ECOSOC consultative status since 2000.</p>
       </div>
     </div>
     <div class="card ink tight" style="flex:none">
       <span class="tag" style="color:#D9C77E">The Venn in one line</span>
-      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">Commune ⊂ Intentional Community.</strong> Ecovillage overlaps both — some are full communes (Twin Oaks, Dancing Rabbit), some commune-adjacent (EcoVillage at Ithaca). Mondragón closes the deck as a <em>cooperative federation</em>, not a commune — borrowable institutional toolkit.</p>
+      <p style="font-size:13.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">Commune ⊂ Intentional Community.</strong> Ecovillage overlaps both — some are full communes (Twin Oaks, Dancing Rabbit), some commune-adjacent (EcoVillage at Ithaca). Mondragón closes the deck as a <em>cooperative federation</em>, not a commune — borrowable institutional toolkit.</p>
     </div>
   </div>
   <div class="note"><b>The discipline.</b> We'll name each case by category. Mondragón gets its own closing section as a <em>cooperative federation</em>, not a commune — because its institutional toolkit is borrowable across the whole movement.</div>
@@ -821,54 +821,54 @@
         <span class="tag">Subtype</span>
         <h3 style="font-size:15px">Commune / income-sharing</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/twin-oaks-virginia-commune-buildings-overview/320/180" alt="Twin Oaks"></div>
-        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Full economic pooling, shared residence. The strict sense.</p>
-        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.twinoaks.org/">Twin Oaks</a>, <a href="https://www.bruderhof.com/">Bruderhof</a>, <a href="https://catholicworker.org/">Catholic Worker</a>, <a href="https://www.nomadelfia.it/">Nomadelfia</a>.</p>
+        <p style="font-size:12.5px;line-height:1.4;color:var(--ink-soft)">Full economic pooling, shared residence. The strict sense.</p>
+        <p style="font-size:12px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.twinoaks.org/">Twin Oaks</a>, <a href="https://www.bruderhof.com/">Bruderhof</a>, <a href="https://catholicworker.org/">Catholic Worker</a>, <a href="https://www.nomadelfia.it/">Nomadelfia</a>.</p>
       </div>
       <div class="card tight">
         <span class="tag">Subtype</span>
         <h3 style="font-size:15px">Ecovillage</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/findhorn-foundation-scotland-ecovillage-homes/320/180" alt="Findhorn"></div>
-        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Organized around ecological design. Often partly income-sharing.</p>
-        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.findhorn.org/">Findhorn</a>, <a href="https://www.dancingrabbit.org/">Dancing Rabbit</a>, <a href="https://auroville.org/">Auroville</a>, <a href="https://www.damanhur.org/">Damanhur</a>.</p>
+        <p style="font-size:12.5px;line-height:1.4;color:var(--ink-soft)">Organized around ecological design. Often partly income-sharing.</p>
+        <p style="font-size:12px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.findhorn.org/">Findhorn</a>, <a href="https://www.dancingrabbit.org/">Dancing Rabbit</a>, <a href="https://auroville.org/">Auroville</a>, <a href="https://www.damanhur.org/">Damanhur</a>.</p>
       </div>
       <div class="card tight">
         <span class="tag">Subtype</span>
         <h3 style="font-size:15px">Cohousing</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/danish-cohousing-saettedammen-common-house/320/180" alt="Cohousing"></div>
-        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Private homes + shared common house. Light end of the spectrum.</p>
-        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> Sættedammen, <a href="https://ecovillageithaca.org/">EcoVillage at Ithaca</a>, <a href="https://www.cohousing.org/">US Cohousing Association</a>.</p>
+        <p style="font-size:12.5px;line-height:1.4;color:var(--ink-soft)">Private homes + shared common house. Light end of the spectrum.</p>
+        <p style="font-size:12px;line-height:1.4"><strong>Examples:</strong> Sættedammen, <a href="https://ecovillageithaca.org/">EcoVillage at Ithaca</a>, <a href="https://www.cohousing.org/">US Cohousing Association</a>.</p>
       </div>
       <div class="card tight">
         <span class="tag">Subtype</span>
         <h3 style="font-size:15px">Residential land trust</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:84px;margin:4px 0"><img src="https://picsum.photos/seed/earthaven-ecovillage-north-carolina-common-land/320/180" alt="Earthaven"></div>
-        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft)">Community owns land; members lease long-term.</p>
-        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.earthaven.org/">Earthaven</a>, <a href="https://www.newcommunitiesinc.com/">New Communities Inc.</a>, <a href="https://cltweb.org/">CLT Network</a>.</p>
+        <p style="font-size:12.5px;line-height:1.4;color:var(--ink-soft)">Community owns land; members lease long-term.</p>
+        <p style="font-size:12px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.earthaven.org/">Earthaven</a>, <a href="https://www.newcommunitiesinc.com/">New Communities Inc.</a>, <a href="https://cltweb.org/">CLT Network</a>.</p>
       </div>
     </div>
     <div class="cols c3" style="flex:none">
       <div class="card tight">
         <span class="tag">Subtype</span>
         <h3 style="font-size:15px">Spiritual / religious</h3>
-        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Shared faith as the membrane.</p>
-        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://camphillvillage.org/">Camphill</a> (anthroposophy), <a href="https://www.bruderhof.com/">Bruderhof</a> (Anabaptist), <a href="https://www.siriuscommunity.org/">Sirius</a>, <a href="https://auroville.org/">Auroville</a> (integral yoga).</p>
+        <p style="font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Shared faith as the membrane.</p>
+        <p style="font-size:12px;line-height:1.4"><strong>Examples:</strong> <a href="https://camphillvillage.org/">Camphill</a> (anthroposophy), <a href="https://www.bruderhof.com/">Bruderhof</a> (Anabaptist), <a href="https://www.siriuscommunity.org/">Sirius</a>, <a href="https://auroville.org/">Auroville</a> (integral yoga).</p>
       </div>
       <div class="card tight">
         <span class="tag">Subtype</span>
         <h3 style="font-size:15px">Student &amp; urban co-op housing</h3>
-        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Affordable shared housing within cities.</p>
-        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.nasco.coop/">NASCO</a> houses, NYC <a href="https://hdfccoalition.org/">HDFC co-ops</a>, <a href="https://www.bsc.coop/">Berkeley Student Cooperative</a>.</p>
+        <p style="font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Affordable shared housing within cities.</p>
+        <p style="font-size:12px;line-height:1.4"><strong>Examples:</strong> <a href="https://www.nasco.coop/">NASCO</a> houses, NYC <a href="https://hdfccoalition.org/">HDFC co-ops</a>, <a href="https://www.bsc.coop/">Berkeley Student Cooperative</a>.</p>
       </div>
       <div class="card tight">
         <span class="tag">Subtype</span>
         <h3 style="font-size:15px">Service-oriented</h3>
-        <p style="font-size:11.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Members live with the people they serve.</p>
-        <p style="font-size:11px;line-height:1.4"><strong>Examples:</strong> <a href="https://catholicworker.org/">Catholic Worker</a>, <a href="https://www.larche.org/">L'Arche</a>, <a href="https://camphillvillage.org/">Camphill</a>.</p>
+        <p style="font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px">Members live with the people they serve.</p>
+        <p style="font-size:12px;line-height:1.4"><strong>Examples:</strong> <a href="https://catholicworker.org/">Catholic Worker</a>, <a href="https://www.larche.org/">L'Arche</a>, <a href="https://camphillvillage.org/">Camphill</a>.</p>
       </div>
     </div>
     <div class="card dark tight" style="flex:none">
       <span class="tag">What every long-running IC builds early</span>
-      <p style="font-size:12px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">A written covenant or bylaws · a membership process · a governance structure that scales past ~30 people · a conflict-resolution process · a financial structure with a savings cushion · a legal vehicle (nonprofit, LLC, CLT, or 501(c)(3)) · a spawning mechanism for when it outgrows itself.</strong></p>
+      <p style="font-size:13px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">A written covenant or bylaws · a membership process · a governance structure that scales past ~30 people · a conflict-resolution process · a financial structure with a savings cushion · a legal vehicle (nonprofit, LLC, CLT, or 501(c)(3)) · a spawning mechanism for when it outgrows itself.</strong></p>
     </div>
   </div>
   <div class="srcs"><b>Sources</b>&nbsp; Diana Leafe Christian, <em>Creating a Life Together</em> (2003) · <a href="https://www.ic.org/directory/">FIC directory typology</a> · <em>Communities</em> magazine annual census · Geoph Kozeny, <em>Visions of Utopia</em> (documentary, 2003) · Rubin, Willis &amp; Ludwig, <em>ASR</em> 84(2), 2019.</div>
@@ -893,7 +893,7 @@
         </ul>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
-        <div class="quote" style="font-size:11.5px;padding:8px 12px">
+        <div class="quote" style="font-size:12.5px;padding:8px 12px">
           "A human-scale, full-featured settlement in which human activities are harmlessly integrated into the natural world in a way that is supportive of healthy human development and can be successfully continued into the indefinite future."
           <cite>— Robert &amp; Diane Gilman, <em>Ecovillages and Sustainable Communities</em>, Gaia Trust report, 1991</cite>
         </div>
@@ -909,30 +909,30 @@
         <span class="tag" style="color:var(--gold)">Dimension 1</span>
         <h3 style="font-size:15px">Social</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-social-circle-meeting-consensus/320/140" alt="Social"></div>
-        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Governance, consensus, conflict resolution, education, health, intergenerational care, conscious communication, inclusion of diversity.</p>
+        <p style="font-size:12px;color:var(--ink-soft);line-height:1.4">Governance, consensus, conflict resolution, education, health, intergenerational care, conscious communication, inclusion of diversity.</p>
       </div>
       <div class="card tight">
         <span class="tag" style="color:var(--gold)">Dimension 2</span>
         <h3 style="font-size:15px">Cultural</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-cultural-festival-art-ritual/320/140" alt="Cultural"></div>
-        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Shared rituals, art, worldview, festivals, intergenerational story, spirituality (any tradition or none), connection to place.</p>
+        <p style="font-size:12px;color:var(--ink-soft);line-height:1.4">Shared rituals, art, worldview, festivals, intergenerational story, spirituality (any tradition or none), connection to place.</p>
       </div>
       <div class="card tight">
         <span class="tag" style="color:var(--gold)">Dimension 3</span>
         <h3 style="font-size:15px">Ecological</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-permaculture-garden-natural-building/320/140" alt="Ecological"></div>
-        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Regenerative agriculture, permaculture, low-impact natural building, renewable energy, water cycling, soil restoration, biodiversity.</p>
+        <p style="font-size:12px;color:var(--ink-soft);line-height:1.4">Regenerative agriculture, permaculture, low-impact natural building, renewable energy, water cycling, soil restoration, biodiversity.</p>
       </div>
       <div class="card tight">
         <span class="tag" style="color:var(--gold)">Dimension 4</span>
         <h3 style="font-size:15px">Economic</h3>
         <div class="photo-plate" style="aspect-ratio:auto;min-height:70px;margin:3px 0"><img src="https://picsum.photos/seed/ecovillage-local-economy-market-currency/320/140" alt="Economic"></div>
-        <p style="font-size:11px;color:var(--ink-soft);line-height:1.4">Right livelihood, local exchange, community currency, cooperative enterprise, fair production, ethical investment.</p>
+        <p style="font-size:12px;color:var(--ink-soft);line-height:1.4">Right livelihood, local exchange, community currency, cooperative enterprise, fair production, ethical investment.</p>
       </div>
     </div>
     <div class="card dark tight" style="flex:none">
       <span class="tag">Design patterns &amp; documented outcomes</span>
-      <p style="font-size:11.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Layout:</strong> pedestrian-first, cars perimeter · <strong style="color:#fff">Housing:</strong> south-facing passive-solar (60–90% heating reduction) · <strong style="color:#fff">Materials:</strong> straw bale, cob, rammed earth, hempcrete · <strong style="color:#fff">Food:</strong> on-site CSA, food forest (~50–80% of vegetables) · <strong style="color:#fff">Water:</strong> greywater + composting toilets (50–70% reduction) · <strong style="color:#fff">Energy:</strong> solar, wind, micro-hydro, biogas · <strong style="color:#fff">Common house</strong> at the geographic center · <strong style="color:#fff">CO₂ footprint half or less</strong> of national average (Findhorn: ½ UK · Dancing Rabbit: ~10% US).</p>
+      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Layout:</strong> pedestrian-first, cars perimeter · <strong style="color:#fff">Housing:</strong> south-facing passive-solar (60–90% heating reduction) · <strong style="color:#fff">Materials:</strong> straw bale, cob, rammed earth, hempcrete · <strong style="color:#fff">Food:</strong> on-site CSA, food forest (~50–80% of vegetables) · <strong style="color:#fff">Water:</strong> greywater + composting toilets (50–70% reduction) · <strong style="color:#fff">Energy:</strong> solar, wind, micro-hydro, biogas · <strong style="color:#fff">Common house</strong> at the geographic center · <strong style="color:#fff">CO₂ footprint half or less</strong> of national average (Findhorn: ½ UK · Dancing Rabbit: ~10% US).</p>
     </div>
   </div>
   <div class="srcs"><b>Sources</b>&nbsp; Robert &amp; Diane Gilman, <em>Ecovillages and Sustainable Communities</em>, Gaia Trust, 1991 · Karen Litfin, <em><a href="https://www.wiley.com/en-us/Ecovillages%3A+Lessons+for+Sustainable+Community-p-9780745679488">Ecovillages: Lessons for Sustainable Community</a></em> (Polity, 2014) · <a href="https://ecovillage.org/about/about-gen/">GEN dimensions overview</a> · <a href="https://www.gaiaeducation.org/">Gaia Education curriculum</a> · Tinsley + George Findhorn footprint study, 2006 · Hildur Jackson &amp; Karen Svensson, eds., <em>Ecovillage Living</em> (Green Books, 2002).</div>
@@ -1124,32 +1124,32 @@
       <div class="card tight">
         <span class="tag">Pillar 1 · land as speculation</span>
         <h3>Real estate stops appreciating</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Real estate is the single biggest household-wealth store in the US and the basis of municipal tax revenue. CLTs and commune ownership <strong>remove land from speculation permanently</strong>. At 10–15% of housing supply: prices flatten; the rentier class loses leverage; municipal tax bases restructure.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45">Real estate is the single biggest household-wealth store in the US and the basis of municipal tax revenue. CLTs and commune ownership <strong>remove land from speculation permanently</strong>. At 10–15% of housing supply: prices flatten; the rentier class loses leverage; municipal tax bases restructure.</p>
       </div>
       <div class="card tight">
         <span class="tag">Pillar 2 · the nuclear family</span>
         <h3>The atomic consumption unit dissolves</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Western consumer capitalism is designed around the single household — each owning a car, washer, lawnmower, set of tools. Communes share. At scale: <strong>consumer-durables market contracts 30–40%</strong>; the gendered extraction of unpaid care labor restructures.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45">Western consumer capitalism is designed around the single household — each owning a car, washer, lawnmower, set of tools. Communes share. At scale: <strong>consumer-durables market contracts 30–40%</strong>; the gendered extraction of unpaid care labor restructures.</p>
       </div>
       <div class="card tight">
         <span class="tag">Pillar 3 · wage labor</span>
         <h3>The reservation wage rises</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Wage labor depends on workers having <em>no</em> alternative subsistence. Communes provide one. At scale: employers must compete with a non-wage option; <strong>wages rise</strong> across the labor market; bargaining power shifts; the threat of unemployment loses its disciplinary force.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45">Wage labor depends on workers having <em>no</em> alternative subsistence. Communes provide one. At scale: employers must compete with a non-wage option; <strong>wages rise</strong> across the labor market; bargaining power shifts; the threat of unemployment loses its disciplinary force.</p>
       </div>
       <div class="card tight">
         <span class="tag">Pillar 4 · the debt economy</span>
         <h3>The discipline mechanism weakens</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Personal debt — mortgages, student loans, credit cards, auto — is the primary economic discipline on US adults. Commune members <strong>often carry none</strong>. At scale: credit-extraction industry contracts; political coercion via debt-fear weakens; people can quit, protest, organize, refuse.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45">Personal debt — mortgages, student loans, credit cards, auto — is the primary economic discipline on US adults. Commune members <strong>often carry none</strong>. At scale: credit-extraction industry contracts; political coercion via debt-fear weakens; people can quit, protest, organize, refuse.</p>
       </div>
       <div class="card tight">
         <span class="tag">Pillar 5 · state monopoly on welfare</span>
         <h3>Mutual aid replaces means-testing</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">The state derives legitimacy from organizing welfare, childcare, eldercare, healthcare-of-last-resort. Communes deliver internally (PEACH, Lagun Aro, Camphill households, Catholic Worker hospitality). At scale: tax base shifts; <strong>military recruitment drops</strong> where the commune is pacifist.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45">The state derives legitimacy from organizing welfare, childcare, eldercare, healthcare-of-last-resort. Communes deliver internally (PEACH, Lagun Aro, Camphill households, Catholic Worker hospitality). At scale: tax base shifts; <strong>military recruitment drops</strong> where the commune is pacifist.</p>
       </div>
       <div class="card tight">
         <span class="tag">Pillar 6 · cultural atomization</span>
         <h3>Collective action becomes easier</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.45">Atomized individuals are easier to govern, advertise to, and politically discipline. Communes break atomization at the household level. At scale: <strong>mass political organization becomes structurally cheaper</strong>; advertising effectiveness drops; protest and strike capacity rises.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45">Atomized individuals are easier to govern, advertise to, and politically discipline. Communes break atomization at the household level. At scale: <strong>mass political organization becomes structurally cheaper</strong>; advertising effectiveness drops; protest and strike capacity rises.</p>
       </div>
     </div>
     <div class="card ink tight" style="flex:none">
@@ -1202,7 +1202,7 @@
           <div class="card tight">
             <span class="tag">Historical reference</span>
             <p style="font-size:12px">Smaller in absolute number than the 1840s utopian wave at peak (Brook Farm + Oneida + Shakers ≈ 6,000 in a US population of 17M).</p>
-            <p style="font-size:12px;margin-top:4px"><strong>State posture:</strong> benign neglect plus media stereotyping.</p>
+            <p style="font-size:13px;margin-top:4px"><strong>State posture:</strong> benign neglect plus media stereotyping.</p>
           </div>
         </div>
       </div>
@@ -1230,7 +1230,7 @@
           <div class="card tight">
             <span class="tag">Historical reference</span>
             <p style="font-size:12px">Proportional to <strong>Israel's kibbutz peak</strong> (~7% of national population, 1950s). At that scale, Israel built kibbutz-friendly tax and land law.</p>
-            <p style="font-size:12px;margin-top:4px"><strong>State posture:</strong> bidirectional — both incentives and restrictions begin appearing in state legislatures.</p>
+            <p style="font-size:13px;margin-top:4px"><strong>State posture:</strong> bidirectional — both incentives and restrictions begin appearing in state legislatures.</p>
           </div>
         </div>
       </div>
@@ -1258,7 +1258,7 @@
           <div class="card tight">
             <span class="tag">State responds in earnest</span>
             <p style="font-size:12px">Active federal attention: federal incentive (housing supply!) vs federal restriction (tax classification, group-living licensure). Both conservative and progressive coalitions try to claim the model.</p>
-            <p style="font-size:12px;margin-top:4px"><strong>New regulatory category</strong> emerges between nonprofit and corporation.</p>
+            <p style="font-size:13px;margin-top:4px"><strong>New regulatory category</strong> emerges between nonprofit and corporation.</p>
           </div>
         </div>
       </div>
@@ -1287,13 +1287,13 @@
           <div class="card tight">
             <span class="tag">Historical scale</span>
             <p style="font-size:12px">Comparable to the <strong>19th-century UK cooperative movement</strong> at peak — when ~1 in 3 British households held a co-op share. That movement reshaped UK retail, banking, insurance, housing for a century.</p>
-            <p style="font-size:12px;margin-top:4px"><strong>State posture:</strong> property law, family law, tax law, zoning law all under pressure to adapt.</p>
+            <p style="font-size:13px;margin-top:4px"><strong>State posture:</strong> property law, family law, tax law, zoning law all under pressure to adapt.</p>
           </div>
         </div>
       </div>
     </div>
     <div class="card ink tight" style="flex:none">
-      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">Why 2026 is structurally different from 1976</strong> — housing/income ratio detached for under-40s · loneliness epidemic declared by Surgeon General (2023) · AI/automation questioning wage labor · climate forcing low-footprint living · Gen Z trajectory reversing 1990s assumptions · infrastructure mature (FIC, GEN, FEC didn't exist in 1965). <strong style="color:#fff">The opening is now.</strong></p>
+      <p style="font-size:13.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">Why 2026 is structurally different from 1976</strong> — housing/income ratio detached for under-40s · loneliness epidemic declared by Surgeon General (2023) · AI/automation questioning wage labor · climate forcing low-footprint living · Gen Z trajectory reversing 1990s assumptions · infrastructure mature (FIC, GEN, FEC didn't exist in 1965). <strong style="color:#fff">The opening is now.</strong></p>
     </div>
   </div>
 </section>
@@ -1363,7 +1363,7 @@
         </div>
         <div class="card dark tight">
           <span class="tag">How FIC defines "intentional community"</span>
-          <p style="font-size:12px;color:#E3D8BF;line-height:1.5">FIC's working definition (from <a href="https://www.ic.org/" style="color:#fff">ic.org</a>): an IC is "<strong style="color:#fff">a group of people who have chosen to live together with a common purpose, working cooperatively to create a lifestyle that reflects their shared core values</strong>." Includes communes, cohousing, ecovillages, residential land trusts, urban housing co-ops, monastic and ashram communities. <strong style="color:#fff">Does not require</strong> shared property — but does require shared <em>intentionality</em>.</p>
+          <p style="font-size:13px;color:#E3D8BF;line-height:1.5">FIC's working definition (from <a href="https://www.ic.org/" style="color:#fff">ic.org</a>): an IC is "<strong style="color:#fff">a group of people who have chosen to live together with a common purpose, working cooperatively to create a lifestyle that reflects their shared core values</strong>." Includes communes, cohousing, ecovillages, residential land trusts, urban housing co-ops, monastic and ashram communities. <strong style="color:#fff">Does not require</strong> shared property — but does require shared <em>intentionality</em>.</p>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
@@ -1390,7 +1390,7 @@
       </div>
     </div>
     <div class="card ink tight" style="flex:none">
-      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">The one invention</strong> — a movement-scale knowledge commons. Forty years of accumulated practice, formalized into a directory, a how-to library, a peer network. Commune formation is <strong style="color:#fff">an order of magnitude cheaper</strong> than it was in 1968 because FIC exists. Founders can read, copy, and call. The next slide — Twin Oaks — is a working example built on this infrastructure.</p>
+      <p style="font-size:13.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">The one invention</strong> — a movement-scale knowledge commons. Forty years of accumulated practice, formalized into a directory, a how-to library, a peer network. Commune formation is <strong style="color:#fff">an order of magnitude cheaper</strong> than it was in 1968 because FIC exists. Founders can read, copy, and call. The next slide — Twin Oaks — is a working example built on this infrastructure.</p>
     </div>
   </div>
 </section>
@@ -1443,25 +1443,25 @@
     <div class="cols c3" style="flex:none">
       <div class="card tight">
         <span class="tag">The spawned commune · Acorn (1993)</span>
-        <p style="font-size:11.5px;line-height:1.45"><a href="https://www.acorncommunity.org/">Acorn Community</a> · Mineral, VA · 7 miles from Twin Oaks. Founded by 8 Twin Oaks members who wanted a smaller, more agriculturally-focused commune. <strong>~30 adults</strong> on 72 acres. Full income-sharing. Runs <strong>Southern Exposure Seed Exchange</strong> (~$1M revenue) — heritage and organic seeds, distributed nationally. Demonstrates Twin Oaks' replication model.</p>
+        <p style="font-size:12.5px;line-height:1.45"><a href="https://www.acorncommunity.org/">Acorn Community</a> · Mineral, VA · 7 miles from Twin Oaks. Founded by 8 Twin Oaks members who wanted a smaller, more agriculturally-focused commune. <strong>~30 adults</strong> on 72 acres. Full income-sharing. Runs <strong>Southern Exposure Seed Exchange</strong> (~$1M revenue) — heritage and organic seeds, distributed nationally. Demonstrates Twin Oaks' replication model.</p>
       </div>
       <div class="card tight">
         <span class="tag">The second spawn · Cambia (2014)</span>
-        <p style="font-size:11.5px;line-height:1.45"><strong>Cambia</strong> · Louisa County, VA · founded by FEC veterans to test smaller-scale (~15 adult) income-sharing. Land donated by Twin Oaks. Focus on close-knit interpersonal practice and ecological building. Member of FEC's <strong>Community-in-Dialogue</strong> program until full federation status. Proof the model works at 1/6 of Twin Oaks' scale.</p>
+        <p style="font-size:12.5px;line-height:1.45"><strong>Cambia</strong> · Louisa County, VA · founded by FEC veterans to test smaller-scale (~15 adult) income-sharing. Land donated by Twin Oaks. Focus on close-knit interpersonal practice and ecological building. Member of FEC's <strong>Community-in-Dialogue</strong> program until full federation status. Proof the model works at 1/6 of Twin Oaks' scale.</p>
       </div>
       <div class="card tight">
         <span class="tag">The infrastructure · FEC (1976)</span>
-        <p style="font-size:11.5px;line-height:1.45"><strong><a href="https://www.thefec.org/">Federation of Egalitarian Communities</a></strong> · 8 full members + 7 in dialogue · ~250 adults total. Membership requires: <strong>holding land, labor and resources in common; providing for members' needs equally; nonviolent conflict resolution; ecological consciousness.</strong> Hosts <em>Communities Conference</em>, exchange program, magazine. The closest running thing to Kropotkin's delegate federation.</p>
+        <p style="font-size:12.5px;line-height:1.45"><strong><a href="https://www.thefec.org/">Federation of Egalitarian Communities</a></strong> · 8 full members + 7 in dialogue · ~250 adults total. Membership requires: <strong>holding land, labor and resources in common; providing for members' needs equally; nonviolent conflict resolution; ecological consciousness.</strong> Hosts <em>Communities Conference</em>, exchange program, magazine. The closest running thing to Kropotkin's delegate federation.</p>
       </div>
     </div>
     <div class="cols c2" style="flex:none">
       <div class="card gold tight">
         <span class="tag" style="color:var(--gold)">PEACH · Preservation of Equity Accessible to Communities Health Fund (1994)</span>
-        <p style="font-size:11.5px;line-height:1.45">A pooled <strong>catastrophic-health insurance fund</strong> run by the FEC. Each member community contributes a per-member monthly assessment. Covers <strong>major medical events for all members across the network</strong> — surgery, cancer, mental-health hospitalization. Mutual aid against the US healthcare system's catastrophic-cost structure. Functions like a self-administered version of what most countries' state healthcare provides — built by the communes themselves, since the state didn't.</p>
+        <p style="font-size:12.5px;line-height:1.45">A pooled <strong>catastrophic-health insurance fund</strong> run by the FEC. Each member community contributes a per-member monthly assessment. Covers <strong>major medical events for all members across the network</strong> — surgery, cancer, mental-health hospitalization. Mutual aid against the US healthcare system's catastrophic-cost structure. Functions like a self-administered version of what most countries' state healthcare provides — built by the communes themselves, since the state didn't.</p>
       </div>
       <div class="card gold tight">
         <span class="tag" style="color:var(--gold)">LEX · Labor Exchange</span>
-        <p style="font-size:11.5px;line-height:1.45">A <strong>labor-credit transfer system</strong> between FEC communities. A member from Twin Oaks can spend 3 weeks at East Wind (or vice versa); their hours work toward their <em>home</em> community's quota, and the host community gets the labor. Allows skill-sharing, cross-pollination, and personal travel without breaking the income-sharing model. <strong>Effectively a passport for commune members</strong> across the federation — a Kropotkin-style mutual-aid network rendered as bookkeeping.</p>
+        <p style="font-size:12.5px;line-height:1.45">A <strong>labor-credit transfer system</strong> between FEC communities. A member from Twin Oaks can spend 3 weeks at East Wind (or vice versa); their hours work toward their <em>home</em> community's quota, and the host community gets the labor. Allows skill-sharing, cross-pollination, and personal travel without breaking the income-sharing model. <strong>Effectively a passport for commune members</strong> across the federation — a Kropotkin-style mutual-aid network rendered as bookkeeping.</p>
       </div>
     </div>
   </div>
@@ -1550,7 +1550,7 @@
       </div>
     </div>
     <div class="card dark tight" style="flex:none">
-      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Scale check.</strong> Add the FEC (~10 income-sharing communes), the FIC directory (~1,300 ICs), and GEN (~10,000 ecovillages globally) — the contemporary commune wave is <strong style="color:#fff">an order of magnitude larger</strong> than the 19th-century classical record. The story isn't "communes died." It's "communes professionalized."</p>
+      <p style="font-size:13.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Scale check.</strong> Add the FEC (~10 income-sharing communes), the FIC directory (~1,300 ICs), and GEN (~10,000 ecovillages globally) — the contemporary commune wave is <strong style="color:#fff">an order of magnitude larger</strong> than the 19th-century classical record. The story isn't "communes died." It's "communes professionalized."</p>
     </div>
   </div>
 </section>
@@ -1621,7 +1621,7 @@
       </div>
     </div>
     <div class="card ink tight" style="flex:none">
-      <p style="font-size:12.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">The transferable idea.</strong> The CLT proves you can <em>unbundle</em> ownership — separate what should appreciate privately (your labor on the building) from what should never be speculated on (the land). Proudhon's "possession not property" written as an enforceable deed — and the legal vehicle that holds half the contemporary ecovillage movement.</p>
+      <p style="font-size:13.5px;color:#EDE2C9;line-height:1.5"><strong style="color:#fff">The transferable idea.</strong> The CLT proves you can <em>unbundle</em> ownership — separate what should appreciate privately (your labor on the building) from what should never be speculated on (the land). Proudhon's "possession not property" written as an enforceable deed — and the legal vehicle that holds half the contemporary ecovillage movement.</p>
     </div>
   </div>
 </section>
@@ -1684,7 +1684,7 @@
       </div>
     </div>
     <div class="card dark tight" style="flex:none">
-      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Why these three together.</strong> Nomadelfia is the religious/total-income end; Damanhur is the federated/syncretic middle; Torri Superiore is the secular/ecological/light end. All three are running today; all three have outlived their founders or are mid-succession. Italian directory: <a href="https://www.retecomuni.it/" style="color:#fff">retecomuni.it</a> · <a href="https://gen-europe.org/" style="color:#fff">gen-europe.org</a>.</p>
+      <p style="font-size:13.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Why these three together.</strong> Nomadelfia is the religious/total-income end; Damanhur is the federated/syncretic middle; Torri Superiore is the secular/ecological/light end. All three are running today; all three have outlived their founders or are mid-succession. Italian directory: <a href="https://www.retecomuni.it/" style="color:#fff">retecomuni.it</a> · <a href="https://gen-europe.org/" style="color:#fff">gen-europe.org</a>.</p>
     </div>
   </div>
 </section>
@@ -1799,7 +1799,7 @@
       </div>
     </div>
     <div class="card dark tight" style="flex:none">
-      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Why this slide matters.</strong> The commune model is not a Western export. <strong style="color:#fff">Yamagishi (1953)</strong> predates the FEC by 23 years. <strong style="color:#fff">Auroville</strong> is the largest single IC on Earth. The Asian commune tradition has its own genealogy — Yamagishism, Sri Aurobindo, satyagraha, Soto Zen, Sarvodaya — and its own scale records. <strong style="color:#fff">Network bodies:</strong> <a href="https://genoa.ecovillage.org/" style="color:#fff">GENOA</a> · <a href="https://www.ic.org/directory/?country=Japan" style="color:#fff">FIC Japan</a> · <a href="https://www.ic.org/directory/?country=India" style="color:#fff">FIC India</a> · <a href="https://www.sarvodaya.org/" style="color:#fff">Sarvodaya Shramadana</a> (Sri Lanka, 1958 — village-development movement at ~15,000 villages, commune-shaped at the local cell).</p>
+      <p style="font-size:13.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Why this slide matters.</strong> The commune model is not a Western export. <strong style="color:#fff">Yamagishi (1953)</strong> predates the FEC by 23 years. <strong style="color:#fff">Auroville</strong> is the largest single IC on Earth. The Asian commune tradition has its own genealogy — Yamagishism, Sri Aurobindo, satyagraha, Soto Zen, Sarvodaya — and its own scale records. <strong style="color:#fff">Network bodies:</strong> <a href="https://genoa.ecovillage.org/" style="color:#fff">GENOA</a> · <a href="https://www.ic.org/directory/?country=Japan" style="color:#fff">FIC Japan</a> · <a href="https://www.ic.org/directory/?country=India" style="color:#fff">FIC India</a> · <a href="https://www.sarvodaya.org/" style="color:#fff">Sarvodaya Shramadana</a> (Sri Lanka, 1958 — village-development movement at ~15,000 villages, commune-shaped at the local cell).</p>
     </div>
   </div>
 </section>
@@ -1981,7 +1981,7 @@
       </div>
     </div>
     <div class="card dark tight" style="flex:none">
-      <p style="font-size:12.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Local reality check.</strong> Communes don't only happen in Virginia or Tennessee. NY State has a religious Christian commune of <strong style="color:#fff">3,000</strong>, an urban secular commune of <strong style="color:#fff">80</strong>, an inclusive community of <strong style="color:#fff">250</strong>, and a 92-year-old hospitality-house network — running today, within reach. <strong style="color:#fff">Visit one. It's a train ride.</strong></p>
+      <p style="font-size:13.5px;color:#E3D8BF;line-height:1.5"><strong style="color:#fff">Local reality check.</strong> Communes don't only happen in Virginia or Tennessee. NY State has a religious Christian commune of <strong style="color:#fff">3,000</strong>, an urban secular commune of <strong style="color:#fff">80</strong>, an inclusive community of <strong style="color:#fff">250</strong>, and a 92-year-old hospitality-house network — running today, within reach. <strong style="color:#fff">Visit one. It's a train ride.</strong></p>
     </div>
   </div>
 </section>
@@ -2059,7 +2059,7 @@
       <div class="card tight">
         <span class="tag">Engine · finance</span>
         <h3>Caja Laboral / Laboral Kutxa</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Cooperative bank, founded 1959. ~€26B in assets today.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.4">Cooperative bank, founded 1959. ~€26B in assets today.</p>
         <ul class="dense" style="margin-top:3px">
           <li><strong>How it helps:</strong> a worker can borrow against the system without outside collateral — the bank trusts members because it <em>is</em> members.</li>
           <li><strong>How it works:</strong> savings deposited by 80,000+ Basques get recycled into <em>new co-ops</em>; the <strong>Empresarial</strong> division incubates firms.</li>
@@ -2069,7 +2069,7 @@
       <div class="card tight">
         <span class="tag">Solidarity · mutual aid</span>
         <h3>Inter-cooperation pool</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Co-ops contribute a slice of profit to a federation-wide fund.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.4">Co-ops contribute a slice of profit to a federation-wide fund.</p>
         <ul class="dense" style="margin-top:3px">
           <li><strong>How it helps:</strong> when your co-op fails, you don't lose your livelihood — you get relocated inside the federation.</li>
           <li><strong>How it works:</strong> standing pool drawn on by Mondragón's central council when a member co-op is in crisis.</li>
@@ -2079,7 +2079,7 @@
       <div class="card tight">
         <span class="tag">Restraint · pay</span>
         <h3>The wage ratio</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Top pay capped at ~<strong>6×</strong> the lowest within any co-op; voted by members.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.4">Top pay capped at ~<strong>6×</strong> the lowest within any co-op; voted by members.</p>
         <ul class="dense" style="margin-top:3px">
           <li><strong>How it helps:</strong> no one is paid in a different reality from anyone else; a manager's kid and a line-worker's kid go to the same school.</li>
           <li><strong>How it works:</strong> the General Assembly votes the ratio annually; raising the cap requires a member supermajority.</li>
@@ -2089,7 +2089,7 @@
       <div class="card tight">
         <span class="tag">Flywheel · talent</span>
         <h3>Mondragón University &amp; Otalora</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">University founded 1997. Otalora training centre runs the leadership program. ~4,000 students.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.4">University founded 1997. Otalora training centre runs the leadership program. ~4,000 students.</p>
         <ul class="dense" style="margin-top:3px">
           <li><strong>How it helps:</strong> working-class Basques get engineering / management degrees without taking on lifetime student debt.</li>
           <li><strong>How it works:</strong> tuition subsidized by the federation; some students work in member co-ops during studies.</li>
@@ -2099,7 +2099,7 @@
       <div class="card tight">
         <span class="tag">Safety net · welfare</span>
         <h3>Lagun Aro</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">In-house social security &amp; pension entity. ~30,000 active contributors.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.4">In-house social security &amp; pension entity. ~30,000 active contributors.</p>
         <ul class="dense" style="margin-top:3px">
           <li><strong>How it helps:</strong> healthcare, disability, unemployment, pensions — delivered by the federation, not the Spanish state.</li>
           <li><strong>How it works:</strong> mandatory monthly contribution from every member co-op + Lagun Aro pays benefits directly.</li>
@@ -2109,7 +2109,7 @@
       <div class="card tight">
         <span class="tag">Scale rule · subsidiarity</span>
         <h3>Split at ~500 workers</h3>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.4">Co-ops divide before reaching a few hundred members.</p>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.4">Co-ops divide before reaching a few hundred members.</p>
         <ul class="dense" style="margin-top:3px">
           <li><strong>How it helps:</strong> every worker can speak in their own General Assembly and recognize every face.</li>
           <li><strong>How it works:</strong> when a co-op crosses ~300–500, a new co-op is spun out — same model, separate governance.</li>
@@ -2119,7 +2119,7 @@
     </div>
     <div class="card gold tight" style="flex:none">
       <span class="tag" style="color:var(--gold)">What every one of these mechanisms borrows into commune design</span>
-      <p style="font-size:12.5px;line-height:1.5"><strong>Build the bank.</strong> Don't depend on outside capital. <strong>Pool the rescue.</strong> A federation absorbs shocks no single house can. <strong>Cap the pay.</strong> Compression eliminates the faction over money. <strong>Run the school.</strong> Continuity is a curriculum, not a creed. <strong>Build your own safety net</strong> when the state's doesn't fit. <strong>Split before you sprawl.</strong></p>
+      <p style="font-size:13.5px;line-height:1.5"><strong>Build the bank.</strong> Don't depend on outside capital. <strong>Pool the rescue.</strong> A federation absorbs shocks no single house can. <strong>Cap the pay.</strong> Compression eliminates the faction over money. <strong>Run the school.</strong> Continuity is a curriculum, not a creed. <strong>Build your own safety net</strong> when the state's doesn't fit. <strong>Split before you sprawl.</strong></p>
     </div>
   </div>
   <div class="srcs"><b>Sources</b>&nbsp; <a href="https://www.mondragon-corporation.com/en/annual-report/">Mondragón annual report 2024</a> · <a href="https://www.laboralkutxa.com/">laboralkutxa.com</a> · MIT Sloan study of Fagor relocation (2015) · Whyte &amp; Whyte, <em>Making Mondragón</em> · Ana María Peredo et al., <em>Annual Review of Sociology</em>, 2018.</div>
@@ -2157,7 +2157,7 @@
     </div>
     <div class="card" style="flex:none;border-left:3px solid var(--gold);background:#F0E2B8">
       <span class="tag" style="color:var(--gold)">Mini-exercise · 2 minutes</span>
-      <p style="font-size:13.5px;line-height:1.5"><strong>Pick one</strong> of the five transferable mechanisms (right column). On your phone or a card: write the version <em>your</em> commune would use. Bank? Pool? Cap? School? Replication trigger? One sentence.</p>
+      <p style="font-size:14.5px;line-height:1.5"><strong>Pick one</strong> of the five transferable mechanisms (right column). On your phone or a card: write the version <em>your</em> commune would use. Bank? Pool? Cap? School? Replication trigger? One sentence.</p>
     </div>
   </div>
   <div class="srcs"><b>Further reading</b>&nbsp; Whyte &amp; Whyte, <em><a href="https://www.cornellpress.cornell.edu/book/9780875461823/making-mondragon/">Making Mondragón</a></em> (1988) · Race Mathews, <em>Jobs of Our Own</em> (1999) · Sharryn Kasmir, <em>The Myth of Mondragón</em> (1996) — the critical anthropology · Ulma/Orona exit coverage: <em>El País</em>, Dec 2024 · John Restakis, <em>Humanizing the Economy</em> · <a href="https://www.mondragon-corporation.com/en/annual-report/">annual report</a>.</div>
@@ -2173,62 +2173,62 @@
       <div class="card tight">
         <span class="tag">Finance</span>
         <h3 style="font-size:14.5px">1 · Internal bank or revenue engine</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> Caja Laboral (~€26B). <strong>Twin Oaks:</strong> hammocks + tofu + seeds. <strong>Bruderhof:</strong> Community Playthings + Rifton Equipment. <strong>Acorn:</strong> Southern Exposure Seed Exchange. <strong>FEC:</strong> PEACH catastrophic-health fund.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> Caja Laboral (~€26B). <strong>Twin Oaks:</strong> hammocks + tofu + seeds. <strong>Bruderhof:</strong> Community Playthings + Rifton Equipment. <strong>Acorn:</strong> Southern Exposure Seed Exchange. <strong>FEC:</strong> PEACH catastrophic-health fund.</p>
       </div>
       <div class="card tight">
         <span class="tag">Property</span>
         <h3 style="font-size:14.5px">2 · A lock against the sellout</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>CLTs:</strong> 99-year ground lease + resale formula. <strong>FEC:</strong> non-transferable membership. <strong>Dancing Rabbit:</strong> ecological covenants binding all members. <strong>Bruderhof:</strong> common purse with no individual claim. <strong>Damanhur:</strong> constitution requiring supermajority to dissolve.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>CLTs:</strong> 99-year ground lease + resale formula. <strong>FEC:</strong> non-transferable membership. <strong>Dancing Rabbit:</strong> ecological covenants binding all members. <strong>Bruderhof:</strong> common purse with no individual claim. <strong>Damanhur:</strong> constitution requiring supermajority to dissolve.</p>
       </div>
       <div class="card tight">
         <span class="tag">Membership</span>
         <h3 style="font-size:14.5px">3 · A real filter (visit → candidacy → vote)</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> 3-wk visit → provisional → vote. <strong>FEC:</strong> 1+ yr "Community-in-Dialogue." <strong>Bruderhof:</strong> multi-year novitiate + lifelong vow. <strong>Yamagishi:</strong> mandatory Tokkoh Specialty Course. <strong>Auroville:</strong> 1-yr "Newcomer" status. <strong>Mondragón:</strong> probation + capital stake.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> 3-wk visit → provisional → vote. <strong>FEC:</strong> 1+ yr "Community-in-Dialogue." <strong>Bruderhof:</strong> multi-year novitiate + lifelong vow. <strong>Yamagishi:</strong> mandatory Tokkoh Specialty Course. <strong>Auroville:</strong> 1-yr "Newcomer" status. <strong>Mondragón:</strong> probation + capital stake.</p>
       </div>
       <div class="card tight">
         <span class="tag">Federation</span>
         <h3 style="font-size:14.5px">4 · Delegate federation above the unit</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>FEC:</strong> 8 income-sharing communes. <strong>FIC:</strong> 1,300+ ICs. <strong>GEN:</strong> ~10,000 ecovillages, 5 regional nets. <strong>Mondragón Corporation:</strong> 81 co-ops. <strong>Camphill Movement:</strong> ~100 sites worldwide. <strong>Damanhur:</strong> 30+ nuclei, federal assembly.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>FEC:</strong> 8 income-sharing communes. <strong>FIC:</strong> 1,300+ ICs. <strong>GEN:</strong> ~10,000 ecovillages, 5 regional nets. <strong>Mondragón Corporation:</strong> 81 co-ops. <strong>Camphill Movement:</strong> ~100 sites worldwide. <strong>Damanhur:</strong> 30+ nuclei, federal assembly.</p>
       </div>
       <div class="card tight">
         <span class="tag">Pay / labor</span>
         <h3 style="font-size:14.5px">5 · A voted compression rule</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> ~6× ratio, voted annually. <strong>Twin Oaks / FEC:</strong> 1 hr = 1 labor credit, all work equal. <strong>Bruderhof / Camphill:</strong> no internal money. <strong>Catholic Worker:</strong> no salaries at all.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> ~6× ratio, voted annually. <strong>Twin Oaks / FEC:</strong> 1 hr = 1 labor credit, all work equal. <strong>Bruderhof / Camphill:</strong> no internal money. <strong>Catholic Worker:</strong> no salaries at all.</p>
       </div>
       <div class="card tight">
         <span class="tag">Cadence</span>
         <h3 style="font-size:14.5px">6 · Forced ritual of contact</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Cohousing:</strong> common dinner 3× weekly. <strong>Bruderhof:</strong> daily prayer + meals. <strong>Ganas:</strong> daily Feedback sessions. <strong>Konohana:</strong> morning meeting + Otonano-katari. <strong>Twin Oaks:</strong> Planner cycle. <strong>Findhorn:</strong> twice-daily attunement.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Cohousing:</strong> common dinner 3× weekly. <strong>Bruderhof:</strong> daily prayer + meals. <strong>Ganas:</strong> daily Feedback sessions. <strong>Konohana:</strong> morning meeting + Otonano-katari. <strong>Twin Oaks:</strong> Planner cycle. <strong>Findhorn:</strong> twice-daily attunement.</p>
       </div>
       <div class="card tight">
         <span class="tag">Talent</span>
         <h3 style="font-size:14.5px">7 · The education flywheel</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón University</strong> + Otalora. <strong>FIC:</strong> <em>Communities</em> magazine + Christian/Bressen consulting. <strong>GEN / Gaia Education:</strong> EDE certificate in 50+ countries. <strong>Findhorn:</strong> residential courses. <strong>Bruderhof:</strong> internal Anabaptist schools through K-12.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón University</strong> + Otalora. <strong>FIC:</strong> <em>Communities</em> magazine + Christian/Bressen consulting. <strong>GEN / Gaia Education:</strong> EDE certificate in 50+ countries. <strong>Findhorn:</strong> residential courses. <strong>Bruderhof:</strong> internal Anabaptist schools through K-12.</p>
       </div>
       <div class="card tight">
         <span class="tag">Welfare</span>
         <h3 style="font-size:14.5px">8 · Internal mutual aid &amp; healthcare</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> Lagun Aro (pension + disability). <strong>FEC:</strong> PEACH catastrophic-health fund + LEX labor exchange. <strong>Bruderhof / Camphill:</strong> total care from common purse. <strong>Damanhur:</strong> own hospital.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Mondragón:</strong> Lagun Aro (pension + disability). <strong>FEC:</strong> PEACH catastrophic-health fund + LEX labor exchange. <strong>Bruderhof / Camphill:</strong> total care from common purse. <strong>Damanhur:</strong> own hospital.</p>
       </div>
       <div class="card tight">
         <span class="tag">Scale</span>
         <h3 style="font-size:14.5px">9 · Cap-and-replicate at ~100–500</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> caps at ~100, spawned Acorn (1993) + Cambia (2014). <strong>Mondragón:</strong> splits co-ops at ~500. <strong>Damanhur:</strong> nuclei at 15–25. <strong>Bruderhof:</strong> splits at ~300 per community.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> caps at ~100, spawned Acorn (1993) + Cambia (2014). <strong>Mondragón:</strong> splits co-ops at ~500. <strong>Damanhur:</strong> nuclei at 15–25. <strong>Bruderhof:</strong> splits at ~300 per community.</p>
       </div>
       <div class="card tight">
         <span class="tag">Governance</span>
         <h3 style="font-size:14.5px">10 · Written covenant + conflict process</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> Planner-Manager + "Process" group. <strong>FEC:</strong> federation bylaws. <strong>Damanhur:</strong> own constitution. <strong>Auroville:</strong> Auroville Foundation Act. <strong>Ganas:</strong> Feedback as conflict process.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Twin Oaks:</strong> Planner-Manager + "Process" group. <strong>FEC:</strong> federation bylaws. <strong>Damanhur:</strong> own constitution. <strong>Auroville:</strong> Auroville Foundation Act. <strong>Ganas:</strong> Feedback as conflict process.</p>
       </div>
       <div class="card tight">
         <span class="tag">Legal</span>
         <h3 style="font-size:14.5px">11 · A real legal vehicle</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>CLTs:</strong> 501(c)(3) + tripartite board. <strong>Mondragón:</strong> Spanish cooperative law. <strong>Bruderhof:</strong> recognized US religious order. <strong>Auroville:</strong> Indian parliamentary act. <strong>FEC:</strong> 501(c)(3) federation umbrella.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>CLTs:</strong> 501(c)(3) + tripartite board. <strong>Mondragón:</strong> Spanish cooperative law. <strong>Bruderhof:</strong> recognized US religious order. <strong>Auroville:</strong> Indian parliamentary act. <strong>FEC:</strong> 501(c)(3) federation umbrella.</p>
       </div>
       <div class="card tight">
         <span class="tag">Story</span>
         <h3 style="font-size:14.5px">12 · A public-facing legible story</h3>
-        <p style="font-size:11px;line-height:1.4;color:var(--ink-soft)"><strong>Findhorn:</strong> UN Habitat Best Practice. <strong>Auroville:</strong> UNESCO endorsement. <strong>Mondragón:</strong> annual report + university research. <strong>Twin Oaks:</strong> Kinkade's <em>Is It Utopia Yet?</em> + visitor program. <strong>Catholic Worker:</strong> the newspaper itself.</p>
+        <p style="font-size:12px;line-height:1.4;color:var(--ink-soft)"><strong>Findhorn:</strong> UN Habitat Best Practice. <strong>Auroville:</strong> UNESCO endorsement. <strong>Mondragón:</strong> annual report + university research. <strong>Twin Oaks:</strong> Kinkade's <em>Is It Utopia Yet?</em> + visitor program. <strong>Catholic Worker:</strong> the newspaper itself.</p>
       </div>
     </div>
     <div class="card ink tight" style="flex:none">
